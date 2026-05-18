@@ -1,901 +1,16 @@
-// import 'package:flutter/material.dart';
-// import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:google_fonts/google_fonts.dart';
-//
-//
-//
-// class ArticleModel {
-//   final String category;
-//   final String title;
-//   final String body;
-//   final String? heroImage;
-//   final List<String> galleryImages;
-//   final String authorName;
-//   final String authorAvatar;
-//   final String date;
-//   final int likes;
-//   final int comments;
-//
-//   const ArticleModel({
-//     required this.category,
-//     required this.title,
-//     required this.body,
-//     this.heroImage,
-//     this.galleryImages = const [],
-//     required this.authorName,
-//     required this.authorAvatar,
-//     required this.date,
-//     this.likes = 0,
-//     this.comments = 0,
-//   });
-// }
-//
-// class RelatedArticle {
-//   final String image;
-//   final String category;
-//   final String title;
-//   final String date;
-//
-//   const RelatedArticle({
-//     required this.image,
-//     required this.category,
-//     required this.title,
-//     required this.date,
-//   });
-// }
-//
-// // ─── Sample Data ─────────────────────────────────────────────────────────────
-//
-// final ArticleModel heroArticle = ArticleModel(
-//   category: 'FOOD & BEVERAGE',
-//   title: 'Pooja Hegde Comes to promote India with Lybil',
-//   heroImage: 'https://picsum.photos/seed/art1/600/380',
-//   body:
-//   'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\nSed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam.',
-//   authorName: 'Riya Sharma',
-//   authorAvatar: 'https://picsum.photos/seed/av1/80/80',
-//   date: 'June 12, 2024',
-//   likes: 24,
-//   comments: 8,
-//   galleryImages: [
-//     'https://picsum.photos/seed/g1/200/140',
-//     'https://picsum.photos/seed/g2/200/140',
-//     'https://picsum.photos/seed/g3/200/140',
-//   ],
-// );
-//
-// final ArticleModel secondArticle = ArticleModel(
-//   category: 'RETAIL NEWS',
-//   title: 'Azkar Furnitures rebrands to Furno, makes vibrant debut in Chennai',
-//   heroImage: 'https://picsum.photos/seed/art2/600/360',
-//   body:
-//   'Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam feugiat vitae, ultricies eget, tempor sit amet, ante.\n\nDonec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo. Quisque sit amet est et sapien ullamcorper pharetra.',
-//   authorName: 'Karan Mehta',
-//   authorAvatar: 'https://picsum.photos/seed/av2/80/80',
-//   date: 'June 11, 2024',
-//   likes: 18,
-//   comments: 5,
-//   galleryImages: [
-//     'https://picsum.photos/seed/g4/200/140',
-//     'https://picsum.photos/seed/g5/200/140',
-//     'https://picsum.photos/seed/g6/200/140',
-//   ],
-// );
-//
-// final ArticleModel thirdArticle = ArticleModel(
-//   category: 'SELECT CITYWALK',
-//   title: 'Select Citywalk opens 4 new stores in June amid festive push',
-//   heroImage: 'https://picsum.photos/seed/art3/600/340',
-//   body:
-//   'Nam liber tempor cum soluta nobis eligend optio congue nihil imperdiet doming id quod mazim placerat facer possim assum. Typi non habent claritatem insitam est usus legentis in iis qui facit eorum claritatem.',
-//   authorName: 'Priya Nair',
-//   authorAvatar: 'https://picsum.photos/seed/av3/80/80',
-//   date: 'June 10, 2024',
-//   likes: 12,
-//   comments: 3,
-// );
-//
-// final List<RelatedArticle> relatedArticles = [
-//   RelatedArticle(
-//     image: 'https://picsum.photos/seed/rel1/160/110',
-//     category: 'FOOD & BEVERAGE',
-//     title: 'Croma opens 58 outlets in 8 cities retail more than 16,000',
-//     date: 'June 10',
-//   ),
-//   RelatedArticle(
-//     image: 'https://picsum.photos/seed/rel2/160/110',
-//     category: 'SELECT CITYWALK',
-//     title: 'Select Citywalk opens 4 new stores in June',
-//     date: 'June 9',
-//   ),
-//   RelatedArticle(
-//     image: 'https://picsum.photos/seed/rel3/160/110',
-//     category: 'RETAIL',
-//     title: 'Joom Marketplace offers a global window for sellers',
-//     date: 'June 8',
-//   ),
-// ];
-//
-//
-//
-// class ArticleDetailPage extends StatefulWidget {
-//   const ArticleDetailPage({super.key});
-//
-//   @override
-//   State<ArticleDetailPage> createState() => _ArticleDetailPageState();
-// }
-//
-// class _ArticleDetailPageState extends State<ArticleDetailPage> {
-//   bool _isBookmarked = false;
-//   bool _isLiked = false;
-//
-//   // Responsive helpers
-//   bool get _isTablet => MediaQuery.of(context).size.width >= 600;
-//   bool get _isDesktop => MediaQuery.of(context).size.width >= 1024;
-//
-//   double get _hPad {
-//     if (_isDesktop) return MediaQuery.of(context).size.width * 0.15;
-//     if (_isTablet) return 32;
-//     return 16;
-//   }
-//
-//   double get _bodyFontSize => _isTablet ? 15 : 13;
-//   double get _titleFontSize => _isTablet ? 22 : 17;
-//   double get _heroHeight => _isDesktop ? 400 : _isTablet ? 300 : 210;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: Colors.white,
-//       appBar: _buildAppBar(),
-//       body: _isDesktop ? _buildDesktopLayout() : _buildScrollBody(),
-//     );
-//   }
-//
-//
-//   PreferredSizeWidget _buildAppBar() {
-//     return   AppBar(
-//     backgroundColor: Colors.white,
-//     elevation: 0,
-//     scrolledUnderElevation: 0,
-//     surfaceTintColor: Colors.white,
-//
-//     leading: Padding(
-//     padding: const EdgeInsets.all(14),
-//     child: Image.asset(
-//     'assets/images/vector.png',
-//     scale: 4,
-//     //  fit: BoxFit.contain,
-//     ),
-//     ),
-//
-//     centerTitle: true,
-//
-//     title: Image.asset(
-//     'assets/images/appbar_name.png',
-//     height: 40.h,
-//     ),
-//
-//     actions: [
-//     Padding(
-//     padding: const EdgeInsets.only(right: 12),
-//     child: Image.asset(
-//     'assets/images/search.png',
-//     scale: 4,
-//     fit: BoxFit.contain,
-//     ),
-//     ),
-//     ],
-//     );
-//   }
-//
-//
-//   Widget _buildDesktopLayout() {
-//     return Row(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         // Main content
-//         Expanded(
-//           flex: 7,
-//           child: _buildScrollBody(),
-//         ),
-//         // Sidebar
-//         SizedBox(
-//           width: 280,
-//           child: _buildSidebar(),
-//         ),
-//         const SizedBox(width: 16),
-//       ],
-//     );
-//   }
-//
-//   // ── Sidebar (desktop only) ────────────────────────────────────────────────
-//   Widget _buildSidebar() {
-//     return SingleChildScrollView(
-//       padding: const EdgeInsets.fromLTRB(0, 16, 16, 16),
-//       child: Column(
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           Text('Related Articles',
-//               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-//                 fontWeight: FontWeight.bold,
-//               )),
-//           const SizedBox(height: 12),
-//           ...relatedArticles.map((r) => _SidebarRelatedCard(article: r)),
-//         ],
-//       ),
-//     );
-//   }
-//
-//   // ── Main scroll body ──────────────────────────────────────────────────────
-//   Widget _buildScrollBody() {
-//     return SingleChildScrollView(
-//       child: Column(
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           // ── Top Ad Banner ────────────────────────────────────────────────
-//           Center(
-//             child: Text(
-//               "Advertisement",
-//               style: GoogleFonts.inter(
-//                 fontSize: 7,
-//                 color: Colors.grey,
-//               ),
-//             ),
-//           ),Image.asset(
-//             'assets/images/banner.png',
-//             width: double.infinity,
-//             fit: BoxFit.cover,
-//           ),
-//           Padding(
-//             padding: EdgeInsets.symmetric(horizontal: _hPad),
-//             child: Column(
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 const SizedBox(height: 16),
-//
-//                 // ── Hero Article ─────────────────────────────────────────
-//                 _ArticleBlock(
-//                   article: heroArticle,
-//                   heroHeight: _heroHeight,
-//                   titleFontSize: _titleFontSize,
-//                   bodyFontSize: _bodyFontSize,
-//                   isBookmarked: _isBookmarked,
-//                   isLiked: _isLiked,
-//                   onBookmark: () => setState(() => _isBookmarked = !_isBookmarked),
-//                   onLike: () => setState(() => _isLiked = !_isLiked),
-//                 ),
-//
-//                 const SizedBox(height: 20),
-//
-//                 // ── Related Articles (horizontal scroll) ─────────────────
-//                 if (!_isDesktop) ...[
-//                   _RelatedSection(articles: relatedArticles),
-//                   const SizedBox(height: 20),
-//                 ],
-//
-//                 // ── Mid Ad Banner ────────────────────────────────────────
-//                 _AdBannerLybil(),
-//
-//                 const SizedBox(height: 20),
-//
-//                 // ── Second Article ───────────────────────────────────────
-//                 _ArticleBlock(
-//                   article: secondArticle,
-//                   heroHeight: _heroHeight,
-//                   titleFontSize: _titleFontSize,
-//                   bodyFontSize: _bodyFontSize,
-//                   showGallery: true,
-//                 ),
-//
-//                 const SizedBox(height: 20),
-//                 const Divider(color: Color(0xFFEEEEEE), thickness: 1),
-//                 const SizedBox(height: 20),
-//
-//                 // ── Third Article ────────────────────────────────────────
-//                 _ArticleBlock(
-//                   article: thirdArticle,
-//                   heroHeight: _heroHeight * 0.85,
-//                   titleFontSize: _titleFontSize,
-//                   bodyFontSize: _bodyFontSize,
-//                 ),
-//
-//                 const SizedBox(height: 30),
-//               ],
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-//
-// // ─── Article Block ────────────────────────────────────────────────────────────
-// class _ArticleBlock extends StatelessWidget {
-//   final ArticleModel article;
-//   final double heroHeight;
-//   final double titleFontSize;
-//   final double bodyFontSize;
-//   final bool isBookmarked;
-//   final bool isLiked;
-//   final bool showGallery;
-//   final VoidCallback? onBookmark;
-//   final VoidCallback? onLike;
-//
-//   const _ArticleBlock({
-//     required this.article,
-//     required this.heroHeight,
-//     required this.titleFontSize,
-//     required this.bodyFontSize,
-//     this.isBookmarked = false,
-//     this.isLiked = false,
-//     this.showGallery = false,
-//     this.onBookmark,
-//     this.onLike,
-//   });
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         // Category tag
-//         _CategoryTag(label: article.category),
-//         const SizedBox(height: 8),
-//         // Category tag
-//
-//
-// // ── Stats Row (BIG GRID | views | shares | read time) ──
-//         Row(
-//           children: [
-//             Text(
-//               'BIG GRID',
-//               style: TextStyle(
-//                 fontSize: 9,
-//                 fontWeight: FontWeight.w700,
-//                 color: Colors.black87,
-//               ),
-//             ),
-//             const SizedBox(width: 6),
-//             _statItem(Icons.bar_chart, '${article.likes * 10} views'),
-//             const SizedBox(width: 6),
-//             _statItem(Icons.share, '${article.likes} shares'),
-//             const SizedBox(width: 6),
-//             _statItem(Icons.access_time, '2 minute read'),
-//           ],
-//         ),
-//         const SizedBox(height: 8),
-//
-// // Title
-//         Text(
-//           article.title,
-//           style: TextStyle(
-//             fontSize: titleFontSize,
-//             fontWeight: FontWeight.bold,
-//             color: Colors.black,
-//             height: 1.35,
-//           ),
-//         ),
-//         const SizedBox(height: 12),
-//
-// // ── Author Row ──
-//         Row(
-//           children: [
-//             ClipOval(
-//               child: Image.network(
-//                 article.authorAvatar,
-//                 width: 28,
-//                 height: 28,
-//                 fit: BoxFit.cover,
-//                 errorBuilder: (_, __, ___) => CircleAvatar(
-//                   radius: 14,
-//                   backgroundColor: Colors.grey.shade300,
-//                   child: const Icon(Icons.person, size: 14, color: Colors.grey),
-//                 ),
-//               ),
-//             ),
-//             const SizedBox(width: 8),
-//             Column(
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 Text(
-//                   article.authorName,
-//                   style: const TextStyle(
-//                     fontSize: 11,
-//                     fontWeight: FontWeight.w600,
-//                     color: Colors.black87,
-//                   ),
-//                 ),
-//                 Text(
-//                   article.date,
-//                   style: const TextStyle(fontSize: 9, color: Colors.grey),
-//                 ),
-//               ],
-//             ),
-//             const Spacer(),
-//             // Share icon right side
-//             const Icon(Icons.share_outlined, size: 18, color: Colors.grey),
-//           ],
-//         ),
-//         const SizedBox(height: 12),
-//
-//         // Title
-//         Text(
-//           article.title,
-//           style: TextStyle(
-//             fontSize: titleFontSize,
-//             fontWeight: FontWeight.bold,
-//             color: Colors.black,
-//             height: 1.35,
-//           ),
-//         ),
-//         const SizedBox(height: 12),
-//
-//         // Hero image
-//         if (article.heroImage != null)
-//           ClipRRect(
-//             borderRadius: BorderRadius.circular(10.r),
-//             child: Image.network(
-//               article.heroImage!,
-//               height: heroHeight,
-//               width: double.infinity,
-//               fit: BoxFit.cover,
-//               errorBuilder: (_, __, ___) => _ImagePlaceholder(height: heroHeight),
-//               loadingBuilder: (_, child, progress) =>
-//               progress == null ? child : _ImagePlaceholder(height: heroHeight),
-//             ),
-//           ),
-//         const SizedBox(height: 14),
-//
-//         // Body text
-//         Text(
-//           article.body,
-//           style: TextStyle(
-//             fontSize: bodyFontSize,
-//             color: const Color(0xFF444444),
-//             height: 1.65,
-//             fontWeight: FontWeight.w400,
-//           ),
-//         ),
-//
-//         // Gallery images
-//         if (showGallery && article.galleryImages.isNotEmpty) ...[
-//           const SizedBox(height: 14),
-//           _GalleryRow(images: article.galleryImages),
-//         ],
-//
-//         const SizedBox(height: 14),
-//
-//         // Author + action row
-//         _AuthorActionRow(
-//           article: article,
-//           isBookmarked: isBookmarked,
-//           isLiked: isLiked,
-//           onBookmark: onBookmark,
-//           onLike: onLike,
-//         ),
-//       ],
-//     );
-//   }
-// }
-//
-// // ─── Category Tag ─────────────────────────────────────────────────────────────
-// class _CategoryTag extends StatelessWidget {
-//   final String label;
-//   const _CategoryTag({required this.label});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Text(
-//       label,
-//       style: const TextStyle(
-//         color: Colors.red,
-//         fontSize: 9,
-//         fontWeight: FontWeight.w700,
-//         letterSpacing: 0.8,
-//       ),
-//     );
-//   }
-// }
-//
-// // ─── Author + Action Row ──────────────────────────────────────────────────────
-// class _AuthorActionRow extends StatelessWidget {
-//   final ArticleModel article;
-//   final bool isBookmarked;
-//   final bool isLiked;
-//   final VoidCallback? onBookmark;
-//   final VoidCallback? onLike;
-//
-//   const _AuthorActionRow({
-//     required this.article,
-//     this.isBookmarked = false,
-//     this.isLiked = false,
-//     this.onBookmark,
-//     this.onLike,
-//   });
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Row(
-//       children: [
-//         // Avatar
-//         ClipOval(
-//           child: Image.network(
-//             article.authorAvatar,
-//             width: 32,
-//             height: 32,
-//             fit: BoxFit.cover,
-//             errorBuilder: (_, __, ___) => CircleAvatar(
-//               radius: 16,
-//               backgroundColor: Colors.grey.shade300,
-//               child: const Icon(Icons.person, size: 16, color: Colors.grey),
-//             ),
-//           ),
-//         ),
-//         const SizedBox(width: 8),
-//         // Author name + date
-//         Expanded(
-//           child: Column(
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//               Text(article.authorName,
-//                   style: const TextStyle(
-//                       fontSize: 11,
-//                       fontWeight: FontWeight.w600,
-//                       color: Colors.black87)),
-//               Text(article.date,
-//                   style: const TextStyle(fontSize: 9, color: Colors.grey)),
-//             ],
-//           ),
-//         ),
-//         // Like
-//         GestureDetector(
-//           onTap: onLike,
-//           child: Row(
-//             children: [
-//               Icon(
-//                 isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
-//                 size: 16,
-//                 color: isLiked ? Colors.red : Colors.grey,
-//               ),
-//               const SizedBox(width: 3),
-//               Text('${article.likes}',
-//                   style: const TextStyle(fontSize: 10, color: Colors.grey)),
-//             ],
-//           ),
-//         ),
-//         const SizedBox(width: 12),
-//         // Comment
-//         Row(
-//           children: [
-//             const Icon(Icons.chat_bubble_outline, size: 15, color: Colors.grey),
-//             const SizedBox(width: 3),
-//             Text('${article.comments}',
-//                 style: const TextStyle(fontSize: 10, color: Colors.grey)),
-//           ],
-//         ),
-//         const SizedBox(width: 12),
-//         // Bookmark
-//         GestureDetector(
-//           onTap: onBookmark,
-//           child: Icon(
-//             isBookmarked ? Icons.bookmark : Icons.bookmark_border,
-//             size: 18,
-//             color: isBookmarked ? Colors.red : Colors.grey,
-//           ),
-//         ),
-//         const SizedBox(width: 10),
-//         // Share
-//         const Icon(Icons.share_outlined, size: 18, color: Colors.grey),
-//       ],
-//     );
-//   }
-// }
-//
-// // ─── Gallery Row ──────────────────────────────────────────────────────────────
-// class _GalleryRow extends StatelessWidget {
-//   final List<String> images;
-//   const _GalleryRow({required this.images});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Row(
-//       children: images.asMap().entries.map((e) {
-//         return Expanded(
-//           child: Padding(
-//             padding: EdgeInsets.only(right: e.key < images.length - 1 ? 6 : 0),
-//             child: ClipRRect(
-//               borderRadius: BorderRadius.circular(8.r),
-//               child: Image.network(
-//                 e.value,
-//                 height: 80.h,
-//                 fit: BoxFit.cover,
-//                 errorBuilder: (_, __, ___) => _ImagePlaceholder(height: 80.h),
-//               ),
-//             ),
-//           ),
-//         );
-//       }).toList(),
-//     );
-//   }
-// }
-//
-// // ─── Related Section (mobile/tablet horizontal scroll) ────────────────────────
-// class _RelatedSection extends StatelessWidget {
-//   final List<RelatedArticle> articles;
-//   const _RelatedSection({required this.articles});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         Row(
-//           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//           children: [
-//             Text('More Articles',
-//                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-//                   fontWeight: FontWeight.bold,
-//                   color: Colors.black,
-//                 )),
-//             Text('See all >',
-//                 style: Theme.of(context)
-//                     .textTheme
-//                     .bodySmall
-//                     ?.copyWith(color: Colors.red)),
-//           ],
-//         ),
-//         const SizedBox(height: 10),
-//         SizedBox(
-//           height: 180,
-//           child: ListView.separated(
-//             scrollDirection: Axis.horizontal,
-//             itemCount: articles.length,
-//             separatorBuilder: (_, __) => const SizedBox(width: 10),
-//             itemBuilder: (_, i) => _RelatedCard(article: articles[i]),
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-// }
-//
-// // ─── Related Card ─────────────────────────────────────────────────────────────
-// class _RelatedCard extends StatelessWidget {
-//   final RelatedArticle article;
-//   const _RelatedCard({required this.article});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return SizedBox(
-//       width: 155,
-//       child: Column(
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           ClipRRect(
-//             borderRadius: BorderRadius.circular(8.r),
-//             child: Image.network(
-//               article.image,
-//               height: 100,
-//               width: 155,
-//               fit: BoxFit.cover,
-//               errorBuilder: (_, __, ___) => const _ImagePlaceholder(height: 100),
-//             ),
-//           ),
-//           const SizedBox(height: 6),
-//           Text(article.category,
-//               style: const TextStyle(
-//                   color: Colors.red, fontSize: 8, fontWeight: FontWeight.w600)),
-//           const SizedBox(height: 3),
-//           Text(article.title,
-//               maxLines: 2,
-//               overflow: TextOverflow.ellipsis,
-//               style: const TextStyle(
-//                   fontSize: 11, fontWeight: FontWeight.w600, height: 1.35)),
-//           const SizedBox(height: 3),
-//           Text(article.date,
-//               style: const TextStyle(fontSize: 9, color: Colors.grey)),
-//         ],
-//       ),
-//     );
-//   }
-// }
-//
-// // ─── Sidebar Related Card (desktop) ──────────────────────────────────────────
-// class _SidebarRelatedCard extends StatelessWidget {
-//   final RelatedArticle article;
-//   const _SidebarRelatedCard({required this.article});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//       margin: const EdgeInsets.only(bottom: 12),
-//       child: Row(
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           ClipRRect(
-//             borderRadius: BorderRadius.circular(6.r),
-//             child: Image.network(
-//               article.image,
-//               width: 70,
-//               height: 55,
-//               fit: BoxFit.cover,
-//               errorBuilder: (_, __, ___) =>
-//               const _ImagePlaceholder(height: 55, width: 70),
-//             ),
-//           ),
-//           const SizedBox(width: 8),
-//           Expanded(
-//             child: Column(
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 Text(article.category,
-//                     style: const TextStyle(
-//                         color: Colors.red,
-//                         fontSize: 8,
-//                         fontWeight: FontWeight.w600)),
-//                 const SizedBox(height: 3),
-//                 Text(article.title,
-//                     maxLines: 3,
-//                     overflow: TextOverflow.ellipsis,
-//                     style: const TextStyle(
-//                         fontSize: 11,
-//                         fontWeight: FontWeight.w600,
-//                         height: 1.3)),
-//               ],
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-//
-// // ─── Ad Banners ───────────────────────────────────────────────────────────────
-//
-// class _AdBannerGIRF extends StatelessWidget {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//       width: double.infinity,
-//       height: 64.h,
-//       decoration: const BoxDecoration(
-//         gradient: LinearGradient(
-//           colors: [Color(0xFF1B2A6B), Color(0xFF3A50C2)],
-//           begin: Alignment.centerLeft,
-//           end: Alignment.centerRight,
-//         ),
-//       ),
-//       child: Row(
-//         children: [
-//           const SizedBox(width: 14),
-//           Container(
-//             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-//             decoration: BoxDecoration(
-//               color: Colors.red,
-//               borderRadius: BorderRadius.circular(3),
-//             ),
-//             child: const Text('AD',
-//                 style: TextStyle(
-//                     color: Colors.white,
-//                     fontSize: 8,
-//                     fontWeight: FontWeight.bold)),
-//           ),
-//           const SizedBox(width: 12),
-//           Column(
-//             mainAxisAlignment: MainAxisAlignment.center,
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//               Text('GIRF',
-//                   style: TextStyle(
-//                       color: Colors.white,
-//                       fontSize: 20.sp,
-//                       fontWeight: FontWeight.w900,
-//                       letterSpacing: 2)),
-//               Text('BIGGEST RESTAURANT FESTIVAL',
-//                   style: TextStyle(
-//                       color: const Color(0xFFFFD700),
-//                       fontSize: 8.sp,
-//                       fontWeight: FontWeight.bold)),
-//               Text('21 JAN – 1 MAR',
-//                   style: TextStyle(color: Colors.white70, fontSize: 7.sp)),
-//             ],
-//           ),
-//           const Spacer(),
-//           Padding(
-//             padding: const EdgeInsets.only(right: 14),
-//             child: Column(
-//               mainAxisAlignment: MainAxisAlignment.center,
-//               children: [
-//                 Icon(Icons.restaurant_menu,
-//                     color: Colors.white.withOpacity(0.7), size: 28),
-//               ],
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-//
-// class _AdBannerLybil extends StatelessWidget {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Image.asset(
-//       'assets/images/banner.png',
-//       width: double.infinity,
-//       fit: BoxFit.cover,
-//     );
-//   }
-// }
-//
-// // ─── Helpers ──────────────────────────────────────────────────────────────────
-//
-// class _ImagePlaceholder extends StatelessWidget {
-//   final double height;
-//   final double? width;
-//   const _ImagePlaceholder({required this.height, this.width});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//       height: height,
-//       width: width ?? double.infinity,
-//       color: Colors.grey.shade200,
-//       child: const Icon(Icons.image, color: Colors.grey, size: 32),
-//     );
-//   }
-// }
+
+
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class ArticleModel {
-  final String category;
-  final String title;
-  final String? body;              // ← was required String, now optional
-  final List<String> paragraphs;  // ← NEW
-  final String? heroImage;
-  final List<String> galleryImages;
-  final String authorName;
-  final String authorAvatar;
-  final String date;
-  final int likes;
-  final int comments;
-
-  const ArticleModel({
-    required this.category,
-    required this.title,
-    this.body,                        // ← now optional
-    this.paragraphs = const [],       // ← NEW
-    this.heroImage,
-    this.galleryImages = const [],
-    required this.authorName,
-    required this.authorAvatar,
-    required this.date,
-    this.likes = 0,
-    this.comments = 0,
-  });
-}
-class RelatedArticle {
-  final String image;
-  final String category;
-  final String title;
-  final String date;
-
-  const RelatedArticle({
-    required this.image,
-    required this.category,
-    required this.title,
-    required this.date,
-  });
-}
+import '../model/news_model.dart';
 
 
 
 final ArticleModel heroArticle = ArticleModel(
-  category: 'Big Grid',
+  category: 'BIG GRID',
   title: 'Ikea\'s Ingka Centre to brand its India malls Lykli',
   heroImage: "assets/images/heroimage1.png",
   paragraphs: [
@@ -903,71 +18,52 @@ final ArticleModel heroArticle = ArticleModel(
     'New Delhi: Ingka Group, the parent company of Ikea, on Wednesday announced that it plans to brand its upcoming shopping centres in the country as Lykli.',
     'Ikea\'s sister concern, Ingka Centres, is planning to build a slew of malls in India to tap the growing market for modern retailing in India amid an explosion of global brands heading to India in recent years.',
   ],
-  authorName: 'Riya Sharma',
-  authorAvatar: 'assets/images/profile.png',
-  date: 'June 12, 2024',
-  likes: 24,
+  authorName: 'Barkha Dutt',
+  authorAvatar: "assets/images/heroimage1.png",
+  date: '2 days ago',
+  likes: 427,
   comments: 8,
-  galleryImages: [
-    'https://picsum.photos/seed/g1/200/140',
-    'https://picsum.photos/seed/g2/200/140',
-    'https://picsum.photos/seed/g3/200/140',
-  ],
 );
 
 final ArticleModel secondArticle = ArticleModel(
-  category: 'RETAIL NEWS',
-  title: 'Azkar Furnitures rebrands to Furno, makes vibrant debut in Chennai',
-  heroImage: 'https://picsum.photos/seed/art2/600/360',
-  body:
-  'Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam feugiat vitae, ultricies eget, tempor sit amet, ante.\n\nDonec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo. Quisque sit amet est et sapien ullamcorper pharetra.',
-  authorName: 'Karan Mehta',
-  authorAvatar: 'https://picsum.photos/seed/av2/80/80',
-  date: 'June 11, 2024',
-  likes: 18,
-  comments: 5,
-  galleryImages: [
-    'https://picsum.photos/seed/g4/200/140',
-    'https://picsum.photos/seed/g5/200/140',
-    'https://picsum.photos/seed/g6/200/140',
+  category: 'REVIEWS',
+  title: 'Asian Footwears onboards cricketer MS Dhoni as brand ambassador',
+  heroImage: 'assets/images/dhoni_image.png', // Fixed typo here to match your assets
+  paragraphs: [
+    'In addition to MS Dhoni, former Indian cricketer Virender Sehwag is also one of the ambassadors for the Asian Footwears brand',
+    'Mumbai: Asian Footwears, a Delhi-based homegrown full-stack footwear brand, has recently signed the Indian cricketing legend Mahendra Singh Dhoni as its brand ambassador to elevate and strengthen its position in the footwear market, the company announced in a press release.',
+    '"With this association, Asian Footwears aims to connect with its customers on a deeper level, leveraging Dhoni\'s iconic status and inspiring persona to reinforce the brand\'s values and elevate its presence in the market," Aayush Jindal, chief executive officer, Asian Footwears, said about the association.',
+    'The association between the footwear brand and MS Dhoni is being managed by Midas.'
   ],
-);
-
-final ArticleModel thirdArticle = ArticleModel(
-  category: 'SELECT CITYWALK',
-  title: 'Select Citywalk opens 4 new stores in June amid festive push',
-  heroImage: 'https://picsum.photos/seed/art3/600/340',
-  body:
-  'Nam liber tempor cum soluta nobis eligend optio congue nihil imperdiet doming id quod mazim placerat facer possim assum. Typi non habent claritatem insitam est usus legentis in iis qui facit eorum claritatem.',
-  authorName: 'Priya Nair',
-  authorAvatar: 'https://picsum.photos/seed/av3/80/80',
-  date: 'June 10, 2024',
-  likes: 12,
-  comments: 3,
+  authorName: 'Barkha Dutt',
+  authorAvatar:  'assets/images/dhoni_image.png',
+  date: '2 days ago',
+  likes: 427,
+  comments: 5,
 );
 
 final List<RelatedArticle> relatedArticles = [
-  RelatedArticle(
-    image: 'https://picsum.photos/seed/rel1/160/110',
-    category: 'FOOD & BEVERAGE',
-    title: 'Croma opens 58 outlets in 8 cities retail more than 16,000',
-    date: 'June 10',
+  const RelatedArticle(
+    image: "assets/images/news1.png",
+    title: "Wow! Momo Foods enters Bhopal",
+    category: "SELECT CITYWALK",
+    tags: "# Beverage  #reel stories podcast",
   ),
-  RelatedArticle(
-    image: 'https://picsum.photos/seed/rel2/160/110',
-    category: 'SELECT CITYWALK',
-    title: 'Select Citywalk opens 4 new stores in June',
-    date: 'June 9',
+  const RelatedArticle(
+    image: "assets/images/news2.png",
+    title: "KFC opens another outlet in Punjab",
+    category: "FOOD & BEVERAGE",
+    tags: "# Beverage  #reel stories podcast",
   ),
-  RelatedArticle(
-    image: 'https://picsum.photos/seed/rel3/160/110',
-    category: 'RETAIL',
-    title: 'Joom Marketplace offers a global window for sellers',
-    date: 'June 8',
+  const RelatedArticle(
+    image: "assets/images/news1.png",
+    title: "FNP appoints Ashish Goel",
+    category: "SELECT CITYWALK",
+    tags: "# Citywalk  #reel stories podcast",
   ),
 ];
 
-// ─── Main Page ────────────────────────────────────────────────────────────────
+// ─── MAIN UI PAGE ────────────────────────────────────────────────────────────
 
 class ArticleDetailPage extends StatefulWidget {
   const ArticleDetailPage({super.key});
@@ -977,673 +73,816 @@ class ArticleDetailPage extends StatefulWidget {
 }
 
 class _ArticleDetailPageState extends State<ArticleDetailPage> {
-  bool _isBookmarked = false;
-  bool _isLiked = false;
+  final Color _brandRed = const Color(0xFFE52823);
 
-  bool get _isTablet => MediaQuery.of(context).size.width >= 600;
-  bool get _isDesktop => MediaQuery.of(context).size.width >= 1024;
-
-  double get _hPad {
-    if (_isDesktop) return MediaQuery.of(context).size.width * 0.15;
-    if (_isTablet) return 32;
-    return 16;
+  // Helper widget to constrain max width on large screens (Tablets/Desktops)
+  Widget _buildResponsiveContainer({required Widget child}) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: child,
+      ),
+    );
   }
-
-  double get _bodyFontSize => _isTablet ? 15 : 13;
-  double get _titleFontSize => _isTablet ? 22 : 17;
-  double get _heroHeight => _isDesktop ? 400 : _isTablet ? 300 : 210;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: _buildAppBar(),
-      body: _isDesktop ? _buildDesktopLayout() : _buildScrollBody(),
-    );
-  }
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        surfaceTintColor: Colors.white,
 
-  PreferredSizeWidget _buildAppBar() {
-    return AppBar(
-      backgroundColor: Colors.white,
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      surfaceTintColor: Colors.white,
-      leading: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Image.asset(
-          'assets/images/vector.png',
-          scale: 4,
-        ),
-      ),
-      centerTitle: true,
-      title: Image.asset(
-        'assets/images/appbar_name.png',
-        height: 40.h,
-      ),
-      actions: [
-        Padding(
-          padding: const EdgeInsets.only(right: 12),
-          child: Image.asset(
-            'assets/images/search.png',
-            scale: 4,
-            fit: BoxFit.contain,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDesktopLayout() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(flex: 7, child: _buildScrollBody()),
-        SizedBox(width: 280, child: _buildSidebar()),
-        const SizedBox(width: 16),
-      ],
-    );
-  }
-
-  Widget _buildSidebar() {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(0, 16, 16, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Related Articles',
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 12),
-          ...relatedArticles.map((r) => _SidebarRelatedCard(article: r)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildScrollBody() {
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-
-          Center(
-            child: Text(
-              "Advertisement",
-              style: GoogleFonts.inter(fontSize: 7, color: Colors.grey),
+        leading: InkWell(
+          onTap:(){
+            Navigator.pop(context);
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Image.asset(
+              'assets/images/vector.png',
+              scale: 4,
+              //  fit: BoxFit.contain,
             ),
           ),
-          Image.asset(
-            'assets/images/banner.png',
-            width: double.infinity,
-            fit: BoxFit.cover,
-          ),
+        ),
 
+        centerTitle: true,
+
+        title: Image.asset('assets/images/appbar_name.png', height: 40.h),
+
+        actions: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: _hPad),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 16),
-
-
-                _ArticleBlock(
-                  article: heroArticle,
-                  heroHeight: _heroHeight,
-                  titleFontSize: _titleFontSize,
-                  bodyFontSize: _bodyFontSize,
-                  isBookmarked: _isBookmarked,
-                  isLiked: _isLiked,
-                  onBookmark: () =>
-                      setState(() => _isBookmarked = !_isBookmarked),
-                  onLike: () => setState(() => _isLiked = !_isLiked),
-                ),
-
-                const SizedBox(height: 20),
-
-                // ── Related Articles (mobile/tablet) ───────────────────
-                if (!_isDesktop) ...[
-                  _RelatedSection(articles: relatedArticles),
-                  const SizedBox(height: 20),
-                ],
-
-                // ── Mid Ad Banner ──────────────────────────────────────
-                Center(
-                  child: Text(
-                    "Advertisement",
-                    style: GoogleFonts.inter(fontSize: 7, color: Colors.grey),
-                  ),
-                ),
-                _AdBannerLybil(),
-                const SizedBox(height: 20),
-
-                // ── Second Article ─────────────────────────────────────
-                _ArticleBlock(
-                  article: secondArticle,
-                  heroHeight: _heroHeight,
-                  titleFontSize: _titleFontSize,
-                  bodyFontSize: _bodyFontSize,
-                  showGallery: true,
-                ),
-
-                const SizedBox(height: 20),
-                const Divider(color: Color(0xFFEEEEEE), thickness: 1),
-                const SizedBox(height: 20),
-
-                // ── Third Article ──────────────────────────────────────
-                _ArticleBlock(
-                  article: thirdArticle,
-                  heroHeight: _heroHeight * 0.85,
-                  titleFontSize: _titleFontSize,
-                  bodyFontSize: _bodyFontSize,
-                ),
-
-                const SizedBox(height: 30),
-              ],
+            padding: const EdgeInsets.only(right: 12),
+            child: Image.asset(
+              'assets/images/search.png',
+              scale: 4, // ✅ FIX 2: increased from 13.h to 22.h
+              fit: BoxFit.contain,
             ),
           ),
         ],
       ),
+      body: SingleChildScrollView(
+        child: _buildResponsiveContainer(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Top Advertisement Banner
+              _buildAdBannerTop(),
+
+              // First Article (Lykli)
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildArticleMeta(heroArticle),
+                    SizedBox(height: 8.h),
+                    _buildArticleTitle(heroArticle.title),
+                    SizedBox(height: 12.h),
+                    _buildAuthorRow(heroArticle),
+                    SizedBox(height: 14.h),
+                  ],
+                ),
+              ),
+              // _buildHeroImage(heroArticle.heroImage),
+
+              // _buildHeroImage(heroArticle.heroImage, fit: BoxFit.cover),       // 1. heroImage.png (Lykli)
+              _buildHeroImage('assets/images/heroimage1.png', fit: BoxFit.cover),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                child: Column(
+                  children: [
+                    _buildParagraph(heroArticle.paragraphs[0]),
+                    _buildParagraph(heroArticle.paragraphs[1]),
+                  ],
+                ),
+              ),
+
+              // Must Read Section
+              _buildMustReadSection(),
+
+              // First Article - Middle Paragraphs
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  children: [
+                    _buildParagraph(
+                        "Ingka Centres is the commercial real estate arm of Ingka Group, the Swedish giant that runs Ikea furniture chain globally and it will be the newest entrant in the Indian shopping centre industry. Anticipated to surge at an annual growth rate of 29%, the retail sales within the shopping malls of the top eight cities are poised to reach an impressive \$39 billion by 2027."),
+                    _buildParagraph(
+                        "Earlier this year, Ingka Centres announced that PVR Ltd. became its first tenant for the mall, which the company terms as a 'meeting place'. PVR will operate a nine-screen movie multiplex at Lykli."),
+                  ],
+                ),
+              ),
+
+              // Mid Content Advertisement
+              _buildMidAd(),
+
+              // First Article - Final Paragraph
+              Padding(
+                padding: EdgeInsets.all(16.w),
+                child: _buildParagraph(heroArticle.paragraphs[2]),
+              ),
+
+              // Comments Section
+              _buildCommentsSection(),
+              SizedBox(height: 24.h),
+
+              // Latest News Section
+              _buildLatestNewsSection(),
+              SizedBox(height: 24.h),
+
+              // Second Article (Dhoni)
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildArticleMeta(secondArticle),
+                    SizedBox(height: 8.h),
+                    _buildArticleTitle(secondArticle.title),
+                    SizedBox(height: 12.h),
+                    _buildAuthorRow(secondArticle),
+                    SizedBox(height: 14.h),
+                  ],
+                ),
+              ),
+              _buildHeroImage(secondArticle.heroImage),
+
+              // Second Article - Paragraphs
+              Padding(
+                padding: EdgeInsets.all(16.w),
+                child: Column(
+                  children: [
+                    _buildParagraph(secondArticle.paragraphs[0]),
+                    _buildParagraph(secondArticle.paragraphs[1]),
+                  ],
+                ),
+              ),
+
+              // Social Embed / Advertisement
+              _buildSocialEmbed(),
+
+              // Second Article - Final Paragraphs
+              Padding(
+                padding: EdgeInsets.all(16.w),
+                child: Column(
+                  children: [
+                    _buildParagraph(secondArticle.paragraphs[2]),
+                    _buildParagraph(secondArticle.paragraphs[3]),
+                  ],
+                ),
+              ),
+
+              // Final Comments Section
+              _buildCommentsSection(),
+              SizedBox(height: 40.h),
+            ],
+          ),
+        ),
+      ),
     );
   }
-}
 
-// ─── Article Block ────────────────────────────────────────────────────────────
 
-class _ArticleBlock extends StatelessWidget {
-  final ArticleModel article;
-  final double heroHeight;
-  final double titleFontSize;
-  final double bodyFontSize;
-  final bool isBookmarked;
-  final bool isLiked;
-  final bool showGallery;
-  final VoidCallback? onBookmark;
-  final VoidCallback? onLike;
 
-  const _ArticleBlock({
-    required this.article,
-    required this.heroHeight,
-    required this.titleFontSize,
-    required this.bodyFontSize,
-    this.isBookmarked = false,
-    this.isLiked = false,
-    this.showGallery = false,
-    this.onBookmark,
-    this.onLike,
-  });
+  Widget _buildAdBannerTop() {
+    return Column(
+      children: [
+        SizedBox(height: 10.h),
+        Center(
+          child: Text("- Advertisement -", style: TextStyle(fontSize: 9.sp, color: Colors.grey.shade500)),
+        ),
+        SizedBox(height: 4.h),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: Image.asset(
+              'assets/images/banner.png',
+              width: 300.w,
+              height: 90.h,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Container(
+                height: 90.h,
+                color: const Color(0xFF384B9A),
+                child: const Center(child: Text("GIRF AD", style: TextStyle(color: Colors.white))),
+              ),
+            ),
+          ),
+        ),
+        SizedBox(height: 20.h),
+      ],
+    );
+  }
 
-  // ── Stat helper ──────────────────────────────────────────────────────────
+  Widget _buildArticleMeta(ArticleModel article) {
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(
+          article.category.toUpperCase(),
+          style: GoogleFonts.inter(color: _brandRed, fontSize: 11.sp, fontWeight: FontWeight.bold),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 6.w),
+          child: const Icon(Icons.circle, size: 3, color: Colors.grey),
+        ),
+        _statItem(Icons.local_fire_department_outlined, '419 views'),
+        Text("  ·  ", style: TextStyle(color: Colors.grey.shade400)),
+        _statItem(Icons.share, '${article.likes} shares'),
+        Text("  ·  ", style: TextStyle(color: Colors.grey.shade400)),
+        _statItem(Icons.access_time, '2 minute read'),
+      ],
+    );
+  }
+
   Widget _statItem(IconData icon, String label) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 10, color: Colors.grey),
-        const SizedBox(width: 2),
+        Icon(icon, size: 12.sp, color: Colors.grey.shade600),
+        SizedBox(width: 4.w),
         Text(
           label,
-          style: const TextStyle(fontSize: 9, color: Colors.grey),
+          style: GoogleFonts.inter(fontSize: 10.sp, color: Colors.grey.shade600),
         ),
       ],
     );
   }
 
-  Widget _divider() => Container(
-    width: 1,
-    height: 10,
-    color: Colors.grey.shade400,
-    margin: const EdgeInsets.symmetric(horizontal: 4),
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // ── 1. Category Tag ────────────────────────────────────────────────
-
-
-        // ── 2. Stats Row: BIG GRID | views | shares | read time ────────────
-        Row(
-          children: [
-            Text(
-              'BIG GRID',
-              style: GoogleFonts.inter(
-                fontSize: 9,
-                fontWeight: FontWeight.w700,
-                color: Colors.red,
-              ),
-            ),
-            _divider(),
-            _statItem(Icons.bar_chart, '${article.likes * 10} views'),
-            const SizedBox(width: 8),
-            _statItem(Icons.share, '${article.likes} shares'),
-            const SizedBox(width: 8),
-            _statItem(Icons.access_time, '2 minute read'),
-          ],
-        ),
-        const SizedBox(height: 8),
-
-        // ── 3. Title ───────────────────────────────────────────────────────
-        Text(
-          article.title,
-          style: TextStyle(
-            fontSize: titleFontSize,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-            height: 1.35,
-          ),
-        ),
-        const SizedBox(height: 10),
-
-        // ── 4. Author Row + Share icon ─────────────────────────────────────
-        Row(
-          children: [
-            ClipOval(
-              child: Image.network(
-                article.authorAvatar,
-                width: 28,
-                height: 28,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => CircleAvatar(
-                  radius: 14,
-                  backgroundColor: Colors.grey.shade300,
-                  child:
-                  const Icon(Icons.person, size: 14, color: Colors.grey),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  article.authorName,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black87,
-                  ),
-                ),
-                Text(
-                  article.date,
-                  style: const TextStyle(fontSize: 9, color: Colors.grey),
-                ),
-              ],
-            ),
-            const Spacer(),
-            const Icon(Icons.share_outlined, size: 18, color: Colors.grey),
-          ],
-        ),
-        const SizedBox(height: 12),
-
-        // ── 5. Hero Image ──────────────────────────────────────────────────
-        if (article.heroImage != null)
-          ClipRRect(
-            borderRadius: BorderRadius.circular(10.r),
-            child: Image.network(
-              article.heroImage!,
-              height: heroHeight,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) =>
-                  _ImagePlaceholder(height: heroHeight),
-              loadingBuilder: (_, child, progress) =>
-              progress == null ? child : _ImagePlaceholder(height: heroHeight),
-            ),
-          ),
-        const SizedBox(height: 14),
-
-
-
-        // ── 7. Gallery ─────────────────────────────────────────────────────
-        if (showGallery && article.galleryImages.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          _GalleryRow(images: article.galleryImages),
-        ],
-
-        const SizedBox(height: 14),
-
-        // ── 8. Like / Comment / Bookmark / Share action row ────────────────
-        _AuthorActionRow(
-          article: article,
-          isBookmarked: isBookmarked,
-          isLiked: isLiked,
-          onBookmark: onBookmark,
-          onLike: onLike,
-        ),
-      ],
-    );
-  }
-}
-
-// ─── Category Tag ─────────────────────────────────────────────────────────────
-
-class _CategoryTag extends StatelessWidget {
-  final String label;
-  const _CategoryTag({required this.label});
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildArticleTitle(String title) {
     return Text(
-      label,
-      style: const TextStyle(
-        color: Colors.red,
-        fontSize: 9,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.8,
+      title,
+      style: GoogleFonts.inter(
+        fontSize: 22.sp,
+        fontWeight: FontWeight.w600,
+        color: Colors.black,
+        height: 1.3,
       ),
     );
   }
-}
 
-// ─── Author + Action Row ──────────────────────────────────────────────────────
-
-class _AuthorActionRow extends StatelessWidget {
-  final ArticleModel article;
-  final bool isBookmarked;
-  final bool isLiked;
-  final VoidCallback? onBookmark;
-  final VoidCallback? onLike;
-
-  const _AuthorActionRow({
-    required this.article,
-    this.isBookmarked = false,
-    this.isLiked = false,
-    this.onBookmark,
-    this.onLike,
-  });
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildAuthorRow(ArticleModel article) {
     return Row(
       children: [
-        // Avatar
         ClipOval(
-          child: Image.network(
+          child: Image.asset(
             article.authorAvatar,
-            width: 32,
-            height: 32,
+            width: 36.r,
+            height: 36.r,
             fit: BoxFit.cover,
             errorBuilder: (_, __, ___) => CircleAvatar(
-              radius: 16,
+              radius: 18.r,
               backgroundColor: Colors.grey.shade300,
-              child: const Icon(Icons.person, size: 16, color: Colors.grey),
+              child: const Icon(Icons.person, color: Colors.grey),
             ),
           ),
         ),
-        const SizedBox(width: 8),
-        // Author name + date
+        SizedBox(width: 10.w),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 article.authorName,
-                style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black87),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.inter(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.black),
               ),
               Text(
                 article.date,
-                style: const TextStyle(fontSize: 9, color: Colors.grey),
+                style: GoogleFonts.inter(fontSize: 11.sp, color: Colors.grey.shade500),
               ),
             ],
           ),
         ),
-        // Like
-        GestureDetector(
-          onTap: onLike,
-          child: Row(
-            children: [
-              Icon(
-                isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
-                size: 16,
-                color: isLiked ? Colors.red : Colors.grey,
-              ),
-              const SizedBox(width: 3),
-              Text('${article.likes}',
-                  style: const TextStyle(fontSize: 10, color: Colors.grey)),
-            ],
-          ),
-        ),
-        const SizedBox(width: 12),
-        // Comment
-        Row(
-          children: [
-            const Icon(Icons.chat_bubble_outline, size: 15, color: Colors.grey),
-            const SizedBox(width: 3),
-            Text('${article.comments}',
-                style: const TextStyle(fontSize: 10, color: Colors.grey)),
-          ],
-        ),
-        const SizedBox(width: 12),
-        // Bookmark
-        GestureDetector(
-          onTap: onBookmark,
-          child: Icon(
-            isBookmarked ? Icons.bookmark : Icons.bookmark_border,
-            size: 18,
-            color: isBookmarked ? Colors.red : Colors.grey,
-          ),
-        ),
-        const SizedBox(width: 10),
-        // Share
-        const Icon(Icons.share_outlined, size: 18, color: Colors.grey),
+        Icon(Icons.share_outlined, size: 20.sp, color: Colors.grey.shade600),
+        SizedBox(width: 12.w),
+        Icon(Icons.more_vert, size: 20.sp, color: Colors.grey.shade600),
       ],
     );
   }
-}
 
-// ─── Gallery Row ──────────────────────────────────────────────────────────────
-
-class _GalleryRow extends StatelessWidget {
-  final List<String> images;
-  const _GalleryRow({required this.images});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: images.asMap().entries.map((e) {
-        return Expanded(
-          child: Padding(
-            padding:
-            EdgeInsets.only(right: e.key < images.length - 1 ? 6 : 0),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
-              child: Image.network(
-                e.value,
-                height: 80.h,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) =>
-                    _ImagePlaceholder(height: 80.h),
-              ),
-            ),
-          ),
-        );
-      }).toList(),
+  Widget _buildHeroImage(String assetPath, {BoxFit fit = BoxFit.cover}) {
+    return Image.asset(
+      assetPath,
+      width: double.infinity,
+      height: 220.h,
+      fit: fit,
+      errorBuilder: (_, __, ___) => _buildImagePlaceholder(220.h),
     );
   }
-}
 
-// ─── Related Section ──────────────────────────────────────────────────────────
+  Widget _buildParagraph(String text) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 16.h),
+      child: Text(
+        text,
+        style: GoogleFonts.inter(
+          fontSize: 13.sp,
+          color: Colors.black87,
+          height: 1.6,
+        ),
+      ),
+    );
+  }
 
-class _RelatedSection extends StatelessWidget {
-  final List<RelatedArticle> articles;
-  const _RelatedSection({required this.articles});
+  // ─── MUST READ SECTION ─────────────────────────────────────────────────────
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildMustReadSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'More Articles',
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Must Read",
+                style: GoogleFonts.inter(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.black),
               ),
-            ),
-            Text(
-              'See all >',
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: Colors.red),
-            ),
+              Container(
+                margin: EdgeInsets.only(top: 4.h, bottom: 12.h),
+                height: 2,
+                width: 24.w,
+                color: _brandRed,
+              ),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 110.h, // Increased slightly to prevent bottom text overflow
+          child: ListView.separated(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            scrollDirection: Axis.horizontal,
+            itemCount: relatedArticles.length,
+            separatorBuilder: (_, __) => SizedBox(width: 12.w),
+            itemBuilder: (context, index) {
+              final item = relatedArticles[index];
+              return Container(
+                width: 290.w,
+                padding: EdgeInsets.all(8.w),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey.shade200),
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4.r),
+                      child: Image.asset(
+                        item.image,
+                        width: 110.w,
+                        height: double.infinity,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _buildImagePlaceholder(double.infinity, width: 110.w),
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            item.category,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.inter(fontSize: 10.sp, color: _brandRed, fontWeight: FontWeight.bold),
+                          ),
+                          SizedBox(height: 4.h),
+                          Text(
+                            item.title,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.inter(fontSize: 13.sp, fontWeight: FontWeight.w600, height: 1.3),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        SizedBox(height: 12.h),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.circle, size: 6.sp, color: Colors.grey.shade300),
+            SizedBox(width: 4.w),
+            Icon(Icons.circle, size: 6.sp, color: _brandRed),
+            SizedBox(width: 4.w),
+            Icon(Icons.circle, size: 6.sp, color: Colors.grey.shade300),
           ],
         ),
-        const SizedBox(height: 10),
-        SizedBox(
-          height: 180,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: articles.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 10),
-            itemBuilder: (_, i) => _RelatedCard(article: articles[i]),
+        SizedBox(height: 16.h),
+      ],
+    );
+  }
+
+  // ─── LATEST NEWS SECTION ───────────────────────────────────────────────────
+
+  Widget _buildLatestNewsSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Latest News",
+                style: GoogleFonts.inter(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.black),
+              ),
+              Container(
+                margin: EdgeInsets.only(top: 4.h, bottom: 12.h),
+                height: 2,
+                width: 24.w,
+                color: _brandRed,
+              ),
+            ],
           ),
+        ),
+        SizedBox(
+          height: 250.h, // Increased to prevent overflowing tags
+          child: ListView.separated(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            scrollDirection: Axis.horizontal,
+            itemCount: relatedArticles.length,
+            separatorBuilder: (_, __) => SizedBox(width: 16.w),
+            itemBuilder: (context, index) {
+              final item = relatedArticles[index];
+              return Container(
+                width: 200.w,
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey.shade200),
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.vertical(top: Radius.circular(10.r)),
+                      child: Image.asset(
+                        item.image,
+                        height: 130.h,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _buildImagePlaceholder(130.h),
+                      ),
+                    ),
+                    Expanded( // Wraps text section to ensure it fits securely
+                      child: Padding(
+                        padding: EdgeInsets.all(12.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              item.title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.inter(fontSize: 13.sp, fontWeight: FontWeight.w600, height: 1.3),
+                            ),
+                            SizedBox(height: 8.h),
+                            Text(
+                              item.tags,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.inter(fontSize: 11.sp, color: Colors.grey),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        SizedBox(height: 12.h),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.circle, size: 6.sp, color: _brandRed),
+            SizedBox(width: 4.w),
+            Icon(Icons.circle, size: 6.sp, color: Colors.grey.shade300),
+          ],
         ),
       ],
     );
   }
-}
 
-// ─── Related Card ─────────────────────────────────────────────────────────────
+  // ─── MID AD BANNER ─────────────────────────────────────────────────────────
 
-class _RelatedCard extends StatelessWidget {
-  final RelatedArticle article;
-  const _RelatedCard({required this.article});
+  Widget _buildMidAd() {
+    return Column(
+      children: [
+        SizedBox(height: 10.h),
+        Center(
+          child: Text("- Advertisement -", style: TextStyle(fontSize: 9.sp, color: Colors.grey.shade500)),
+        ),
+        SizedBox(height: 4.h),
+    Container(                                    // ← wrap with Container
+    margin: EdgeInsets.symmetric(horizontal: 16.w),
+    height: 250.h,                              // ← fixed height
+    width: double.infinity,
+    child: ClipRRect(
+    borderRadius: BorderRadius.circular(8.r),
+    child: Image.asset(
+    'assets/images/samanthaImage.png',      // ← use news_headline, not samanthaImage
+    width: double.infinity,
+    height: double.infinity,
+    fit: BoxFit.cover,                      // ← cover fills the box
+    errorBuilder: (_, __, ___) => _buildImagePlaceholder(250.h),
+    ),
+    ),),
+        SizedBox(height: 20.h),
+      ],
+    );
+  }
 
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 155,
+  // ─── SOCIAL EMBED (AD) ─────────────────────────────────────────────────────
+
+  Widget _buildSocialEmbed() {
+    return Column(
+      children: [
+        Center(
+          child: Text("- Advertisement -", style: TextStyle(fontSize: 9.sp, color: Colors.grey.shade500)),
+        ),
+        SizedBox(height: 4.h),
+        Container(
+          margin: EdgeInsets.symmetric(horizontal: 16.w),
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey.shade200),
+            borderRadius: BorderRadius.circular(8.r),
+            color: Colors.white,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // ── Header ──
+              Padding(
+                padding: EdgeInsets.all(12.w),
+                child: Row(
+                  children: [
+                    Image.asset(
+                      'assets/images/IR_image.png',  // logo icon
+                      width: 36.r,
+                      height: 36.r,
+                      fit: BoxFit.contain,
+                    ),
+                    SizedBox(width: 8.w),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text("indiaretailing.com",
+                            style: GoogleFonts.inter(fontWeight: FontWeight.w500, fontSize: 13.sp)),
+                        Text("19,114 followers",
+                            style: GoogleFonts.inter(fontSize: 10.sp, color: Colors.grey)),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              // ── Body text with colored words ──
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: RichText(
+                  text: TextSpan(
+                    style: GoogleFonts.inter(fontSize: 12.sp, color: Colors.black),
+                    children: [
+                      const TextSpan(text: "Japanese global "),
+                      TextSpan(text: "#apparel", style: TextStyle(color: Colors.blue.shade700)),
+                      const TextSpan(text: " retailer, "),
+                      TextSpan(text: "UNIQLO", style: TextStyle(color: Colors.blue.shade700)),
+                      const TextSpan(text: " is set to enter Faridabad.."),
+                      TextSpan(text: "see more",
+                          style: TextStyle(color: Colors.blue.shade700, fontWeight: FontWeight.w500)),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: 10.h),
+
+              // ── Full width image ──
+              Image.asset(
+                "assets/images/indiaretailing.png",
+                width: double.infinity,
+                height: 180.h,
+                fit: BoxFit.cover,   // ← fills full width like screenshot
+                errorBuilder: (_, __, ___) => _buildImagePlaceholder(180.h),
+              ),
+
+              // ── Caption below image ──
+              Padding(
+                padding: EdgeInsets.all(12.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text("UNIQLO is set to enter Faridabad",
+                        style: GoogleFonts.inter(fontSize: 12.sp, fontWeight: FontWeight.bold)),
+                    Text("indiaretailing.com · 2 min read",
+                        style: GoogleFonts.inter(fontSize: 10.sp, color: Colors.grey)),
+                  ],
+                ),
+              ),
+
+    Divider(color: Colors.grey.shade200, height: 1),
+
+// ── Reactions row (👍 7  ·  1 comment) ──
+    Padding(
+    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+    child: Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+    Row(
+    children: [
+    Icon(Icons.thumb_up, size: 14.sp, color: Colors.blue.shade700),
+    SizedBox(width: 4.w),
+    Text("7",
+    style: GoogleFonts.inter(fontSize: 11.sp, color: Colors.grey.shade600)),
+    ],
+    ),
+    Text("1 comment",
+    style: GoogleFonts.inter(fontSize: 11.sp, color: Colors.grey.shade600)),
+    ],
+    ),
+    ),
+
+    Divider(color: Colors.grey.shade200, height: 1),
+
+// ── Action buttons ──
+    Padding(
+    padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
+    child: Row(
+    mainAxisAlignment: MainAxisAlignment.spaceAround,
+    children: [
+    _socialAction(Icons.thumb_up_alt_outlined, "Like"),
+    _socialAction(Icons.chat_bubble_outline, "Comment"),
+    _socialAction(Icons.repeat, "Repost"),
+    _socialAction(Icons.send_outlined, "Send"),
+    ],
+    ),
+    ),
+
+            ],
+          ),
+        ),
+        SizedBox(height: 16.h),
+      ],
+    );
+  }
+
+// ── Helper for action buttons ──
+  Widget _socialAction(IconData icon, String label) {
+    return Row(
+      children: [
+        Icon(icon, size: 16.sp, color: Colors.grey.shade600),
+        SizedBox(width: 4.w),
+        Text(label, style: GoogleFonts.inter(fontSize: 11.sp, color: Colors.grey.shade600)),
+      ],
+    );
+  }
+
+  // ─── COMMENTS SECTION ──────────────────────────────────────────────────────
+
+  Widget _buildCommentsSection() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8.r),
-            child: Image.network(
-              article.image,
-              height: 100,
-              width: 155,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) =>
-              const _ImagePlaceholder(height: 100),
+          Text(
+            "Comments",
+            style: GoogleFonts.inter(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.black),
+          ),
+          SizedBox(height: 12.h),
+
+          Container(
+            padding: EdgeInsets.all(12.w),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF9F9F9),
+              borderRadius: BorderRadius.circular(8.r),
             ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            article.category,
-            style: const TextStyle(
-                color: Colors.red, fontSize: 8, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            article.title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-                fontSize: 11, fontWeight: FontWeight.w600, height: 1.35),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            article.date,
-            style: const TextStyle(fontSize: 9, color: Colors.grey),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ─── Sidebar Related Card ─────────────────────────────────────────────────────
-
-class _SidebarRelatedCard extends StatelessWidget {
-  final RelatedArticle article;
-  const _SidebarRelatedCard({required this.article});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6.r),
-            child: Image.network(
-              article.image,
-              width: 70,
-              height: 55,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) =>
-              const _ImagePlaceholder(height: 55, width: 70),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  article.category,
-                  style: const TextStyle(
-                      color: Colors.red,
-                      fontSize: 8,
-                      fontWeight: FontWeight.w600),
+                ClipOval(
+                  child: Image.asset(
+                    'assets/images/profile.png',
+                    width: 32.r,
+                    height: 32.r,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => CircleAvatar(
+                      radius: 16.r,
+                      backgroundColor: Colors.grey.shade300,
+                      child: const Icon(Icons.person, color: Colors.grey),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 3),
-                Text(
-                  article.title,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      fontSize: 11, fontWeight: FontWeight.w600, height: 1.3),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap( // Prevents overflow on very tiny phones
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text("samantha", style: GoogleFonts.inter(fontWeight: FontWeight.bold, fontSize: 12.sp)),
+                          Text(" • 2 hours ago", style: GoogleFonts.inter(fontSize: 10.sp, color: Colors.grey)),
+                        ],
+                      ),
+                      SizedBox(height: 6.h),
+                      Text(
+                        "Lorem Ipsum is simply dummy text of the printing and typesetting industry",
+                        style: GoogleFonts.inter(fontSize: 12.sp, color: Colors.black87),
+                      ),
+                      SizedBox(height: 10.h),
+                      Wrap( // Wrap handles spacing dynamically
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 12.w,
+                        children: [
+                          Icon(Icons.thumb_up_alt_outlined, size: 14.sp, color: Colors.grey),
+                          Icon(Icons.thumb_down_alt_outlined, size: 14.sp, color: Colors.grey),
+                          Text("Share", style: GoogleFonts.inter(fontSize: 11.sp, color: Colors.grey)),
+                          Text("Reply", style: GoogleFonts.inter(fontSize: 11.sp, color: Colors.grey)),
+                        ],
+                      )
+                    ],
+                  ),
                 ),
+                Icon(Icons.more_vert, size: 14.sp, color: Colors.grey),
               ],
             ),
           ),
+          SizedBox(height: 16.h),
+
+          // Using Flex layout ensures buttons take equal space but don't crash
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _brandRed,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.r)),
+                    elevation: 0,
+                    padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 4.w),
+                  ),
+                  child: Text(
+                    "Read all comments ^",
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.inter(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11.sp),
+                  ),
+                ),
+              ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () {},
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(color: Colors.grey.shade300),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.r)),
+                    padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 4.w),
+                  ),
+                  child: Text(
+                    "Post a comment",
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.inter(color: _brandRed, fontWeight: FontWeight.bold, fontSize: 11.sp),
+                  ),
+                ),
+              ),
+            ],
+          )
         ],
       ),
     );
   }
-}
 
-// ─── Ad Banner ────────────────────────────────────────────────────────────────
 
-class _AdBannerLybil extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/banner.png',
-      width: double.infinity,
-      fit: BoxFit.cover,
-    );
-  }
-}
 
-// ─── Image Placeholder ────────────────────────────────────────────────────────
-
-class _ImagePlaceholder extends StatelessWidget {
-  final double height;
-  final double? width;
-  const _ImagePlaceholder({required this.height, this.width});
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildImagePlaceholder(double height, {double? width}) {
     return Container(
       height: height,
       width: width ?? double.infinity,
       color: Colors.grey.shade200,
-      child: const Icon(Icons.image, color: Colors.grey, size: 32),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.image_outlined, color: Colors.grey.shade400, size: 30),
+          SizedBox(height: 4.h),
+          Text("No Image", style: GoogleFonts.inter(fontSize: 10.sp, color: Colors.grey.shade500)),
+        ],
+      ),
     );
   }
 }

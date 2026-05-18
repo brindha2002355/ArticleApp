@@ -1,3 +1,4 @@
+import 'package:article_app/view/article_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,12 +12,10 @@ class NewsHomePage extends StatefulWidget {
 }
 
 class _NewsHomePageState extends State<NewsHomePage> {
-  final String webSpecialsHeroImage = 'assets/images/web_specials_hero.png'; // your asset
-  final String webSpecialsHeroTitle = 'Myntra records close to 100% growth in premium ethnicwear';
   int _selectedTabIndex = 0;
   int _selectedTab = 0;
   int selectedCategoryIndex = 0;
-
+  int selectedIndex = 0;
   final List<String> categoryTabs = [
     "E-commerce",
     "People",
@@ -24,10 +23,47 @@ class _NewsHomePageState extends State<NewsHomePage> {
     "remove Buzz",
   ];
 
-  final List<String> _list = [
-    'E-commerce',
-    'People',
-    'D2C remove Buzz',
+  final List<String> _list = ['E-commerce', 'People', 'D2C remove Buzz'];
+
+  List articles = [
+    {
+      "title": "Ecom Express appoints Ajay Chitkara",
+      "category": "LIFESTYLE",
+      "subCategory": "FASHION",
+      "description": "Chitkara, who is at present serving as...",
+      "tag": "#fashion",
+      "images": "assets/images/supplychain1.png",
+    },
+    {
+      "title": "DTDC sets up super hub",
+      "category": "LIFESTYLE",
+      "subCategory": "FASHION",
+      "description": "Spread over 1,75,000 square feet of space",
+      "tag": "#fashion",
+      "images": "assets/images/supplychain2.png",
+    },
+    {
+      "title": "KSH Distriparks bolsters its fleet",
+      "category": "LIFESTYLE",
+      "subCategory": "FASHION",
+      "description": "With the addition of new vehicles, the...",
+      "tag": "#fashion",
+      "images": "assets/images/supplychain3.png",
+    },
+  ];
+  List podcasts = [
+    {
+      "title": "Simplifying Retail Industry Compliance Management",
+      "images": "assets/images/podcasts_image1.png",
+    },
+    {
+      "title": "ABFRL’s ethnic wear brand Jaypore enters Hyderabad",
+      "images": "assets/images/podcasts_image2.png",
+    },
+    {
+      "title": "Mensa Brands brings home décor brand Folkulture to India",
+      "images": "assets/images/podcasts_image3.png",
+    },
   ];
 
   // ── JSON data (no models) ────────────────────────────────────
@@ -37,7 +73,8 @@ class _NewsHomePageState extends State<NewsHomePage> {
       'category': 'FASHION',
       'subCategory': 'FOOD',
       'title': 'What makes Fila unique is its attitude and...',
-      'description': 'The singer-songwriter has been spotted in the hybrid garment...',
+      'description':
+          'The singer-songwriter has been spotted in the hybrid garment...',
       'tag': '#fashion',
       'readTime': '1 min',
     },
@@ -46,7 +83,8 @@ class _NewsHomePageState extends State<NewsHomePage> {
       'category': 'SHAILESH',
       'subCategory': 'FASHION',
       'title': 'Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions',
-      'description': 'The Gucci loafer has been a signature style for 70 years.',
+      'description':
+          'The Gucci loafer has been a signature style for 70 years.',
       'tag': '#fashion',
       'readTime': '1 min',
     },
@@ -68,34 +106,28 @@ class _NewsHomePageState extends State<NewsHomePage> {
       "type": "FOOD",
       "title": "What makes Fla unique is its attitude and...",
       "subtitle":
-      "The singer-songwriter has been spotted in the hybrid garment...",
+          "The singer-songwriter has been spotted in the hybrid garment...",
       "tag": "#fashion",
       "time": "1 min",
-      "image":
-
-      "assets/images/ecommerce1.png",
+      "image": "assets/images/ecommerce1.png",
     },
     {
       "category": "SHAILESH",
       "type": "FASHION",
       "title": "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions",
-      "subtitle":
-      "The Gucci loafer has been a signature style for 70 years.",
+      "subtitle": "The Gucci loafer has been a signature style for 70 years.",
       "tag": "#fashion",
       "time": "1 min",
-      "image":
-      "assets/images/ecommerce2.png",
+      "image": "assets/images/ecommerce2.png",
     },
     {
       "category": "LIFESTYLE",
       "type": "FASHION",
       "title": "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions",
-      "subtitle":
-      "BTS attended the 2022 Grammy Awards in complementary ...",
+      "subtitle": "BTS attended the 2022 Grammy Awards in complementary ...",
       "tag": "#fashion",
       "time": "1 min",
-      "image":
-      "assets/images/ecommerce3.png",
+      "image": "assets/images/ecommerce3.png",
     },
   ];
   final List<Map<String, dynamic>> shoppingcentres = [
@@ -104,112 +136,96 @@ class _NewsHomePageState extends State<NewsHomePage> {
       "type": "FOOD",
       "title": "What makes Fla unique is its attitude and...",
       "subtitle":
-      "The singer-songwriter has been spotted in the hybrid garment...",
+          "The singer-songwriter has been spotted in the hybrid garment...",
       "tag": "#fashion",
       "time": "1 min",
-      "image":
-
-      "assets/images/shpping1.png",
+      "image": "assets/images/shopping1.png",
     },
     {
       "category": "SHAILESH",
       "type": "FASHION",
       "title": "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions",
-      "subtitle":
-      "The Gucci loafer has been a signature style for 70 years.",
+      "subtitle": "The Gucci loafer has been a signature style for 70 years.",
       "tag": "#fashion",
       "time": "1 min",
-      "image":
-      "assets/images/shpping2.png",
+      "image": "assets/images/shopping2.png",
     },
     {
       "category": "LIFESTYLE",
       "type": "FASHION",
       "title": "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions",
-      "subtitle":
-      "BTS attended the 2022 Grammy Awards in complementary ...",
+      "subtitle": "BTS attended the 2022 Grammy Awards in complementary ...",
       "tag": "#fashion",
       "time": "1 min",
-      "image":
-      "assets/images/shpping3.png",
+      "image": "assets/images/shopping3.png",
     },
   ];
 
-  int selectedIndex = 0;
-
-  final List<String> tabs = [
-    "E-commerce",
-    "People",
-    "D2C",
-    "remove Buzz",
-  ];
+  final List<String> tabs = ["E-commerce", "People", "D2C", "remove Buzz"];
   final List<String> _tabs = ['Top News', 'Trending', 'Latest'];
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
 
-
-
-
     // ── JSON data (no models) ────────────────────────────────────
     final List<Map<String, dynamic>> _articles = [
-    {
-    'image': 'assets/images/fashion1.png',
-    'category': 'FASHION',
-    'subCategory': 'FOOD',
-    'title': 'What makes Fila unique is its attitude and...',
-    'description': 'The singer-songwriter has been spotted in the hybrid garment...',
-    'tag': '#fashion',
-    'readTime': '1 min',
-    },
-    {
-    'image': 'assets/images/fashion2.png',
-    'category': 'SHAILESH',
-    'subCategory': 'FASHION',
-    'title': 'Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions',
-    'description': 'The Gucci loafer has been a signature style for 70 years.',
-    'tag': '#fashion',
-    'readTime': '1 min',
-    },
-    {
-    'image': 'assets/images/fashion3.png',
-    'category': 'LIFESTYLE',
-    'subCategory': 'FASHION',
-    'title': 'Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions',
-    'description': 'BTS attended the 2022 Grammy Awards in complementary ...',
-    'tag': '#fashion',
-    'readTime': '1 min',
-    },
+      {
+        'image': 'assets/images/fashion1.png',
+        'category': 'FASHION',
+        'subCategory': 'FOOD',
+        'title': 'What makes Fila unique is its attitude and...',
+        'description':
+            'The singer-songwriter has been spotted in the hybrid garment...',
+        'tag': '#fashion',
+        'readTime': '1 min',
+      },
+      {
+        'image': 'assets/images/fashion2.png',
+        'category': 'SHAILESH',
+        'subCategory': 'FASHION',
+        'title': 'Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions',
+        'description':
+            'The Gucci loafer has been a signature style for 70 years.',
+        'tag': '#fashion',
+        'readTime': '1 min',
+      },
+      {
+        'image': 'assets/images/fashion3.png',
+        'category': 'LIFESTYLE',
+        'subCategory': 'FASHION',
+        'title': 'Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions',
+        'description':
+            'BTS attended the 2022 Grammy Awards in complementary ...',
+        'tag': '#fashion',
+        'readTime': '1 min',
+      },
     ];
     final List<Map<String, dynamic>> beautyNewsList = [
       {
         "category": "Beauty",
         "type": "NEWS",
         "title": "Sugar Cosmetics unveils its 200th brand-owned store",
-        "image":
-        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9",
+        "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9",
       },
       {
         "category": "Beauty",
         "type": "NEWS",
         "title": "Athiya Shetty becomes the face of Just Herbs'...",
-        "image":
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
+        "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
       },
       {
         "category": "Beauty",
         "type": "NEWS",
         "title": "Indian stars dazzle at Cannes 2023",
-        "image":
-        "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
+        "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
       },
       {
         "category": "Beauty",
         "type": "NEWS",
         "title": "Recode Studios to expand footprint with 5 store...",
-        "image":
-        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f",
+        "image": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f",
       },
     ];
     final List<Map<String, dynamic>> categories = [
@@ -254,7 +270,8 @@ class _NewsHomePageState extends State<NewsHomePage> {
           {
             "tag": "F&B",
             "type": "NEWS",
-            "title": "Wow! Momo! Foods enters Bhopal with 'Wow! Momo', 'Wow China'",
+            "title":
+                "Wow! Momo! Foods enters Bhopal with 'Wow! Momo', 'Wow China'",
             "time": "4 hours ago",
             "image": "https://picsum.photos/seed/food1/120/90",
           },
@@ -274,21 +291,24 @@ class _NewsHomePageState extends State<NewsHomePage> {
           {
             "tag": "FASHION",
             "type": "NEWS",
-            "title": "Myntra Fit League is up and selling with latest fashion finds",
+            "title":
+                "Myntra Fit League is up and selling with latest fashion finds",
             "time": "2 hours ago",
             "image": "https://picsum.photos/seed/ecom1/120/90",
           },
           {
             "tag": "FASHION",
             "type": "NEWS",
-            "title": "Fashion brand Iconic, Vedanta Choudhari all brand Fashioners",
+            "title":
+                "Fashion brand Iconic, Vedanta Choudhari all brand Fashioners",
             "time": "3 hours ago",
             "image": "https://picsum.photos/seed/ecom2/120/90",
           },
           {
             "tag": "LIFESTYLE",
             "type": "FASHION",
-            "title": "Fashion brand Iconic, Vedanta Choudhari all brand Fashioners listed in country",
+            "title":
+                "Fashion brand Iconic, Vedanta Choudhari all brand Fashioners listed in country",
             "time": "6 hours ago",
             "image": "https://picsum.photos/seed/ecom3/120/90",
           },
@@ -308,14 +328,16 @@ class _NewsHomePageState extends State<NewsHomePage> {
           {
             "tag": "PHOENIX MALL",
             "type": "NEWS",
-            "title": "Phoenix Mall collaborates with T-Series & PVR Sice to unveil…",
+            "title":
+                "Phoenix Mall collaborates with T-Series & PVR Sice to unveil…",
             "time": "2 hours ago",
             "image": "https://picsum.photos/seed/mall2/120/90",
           },
           {
             "tag": "MULTILINGUAL",
             "type": "NEWS",
-            "title": "DLF creating new retail space in Delhi for Trump's Galleries…",
+            "title":
+                "DLF creating new retail space in Delhi for Trump's Galleries…",
             "time": "3 hours ago",
             "image": "https://picsum.photos/seed/mall3/120/90",
           },
@@ -328,14 +350,16 @@ class _NewsHomePageState extends State<NewsHomePage> {
           {
             "tag": "PRIVILEGE",
             "type": "EXCLUSIVE",
-            "title": "Ambience Mall collaborates with Taneira for exclusive member experience",
+            "title":
+                "Ambience Mall collaborates with Taneira for exclusive member experience",
             "time": "30 minutes ago",
             "image": "https://picsum.photos/seed/priv1/120/90",
           },
           {
             "tag": "PRIVILEGE",
             "type": "OFFER",
-            "title": "Members get early access to summer sale across 200+ brands",
+            "title":
+                "Members get early access to summer sale across 200+ brands",
             "time": "1 hour ago",
             "image": "https://picsum.photos/seed/priv2/120/90",
           },
@@ -347,39 +371,34 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
     final List<Map<String, dynamic>> fashionData = [
       {
-        "image":
-        "assets/images/fashion1.png",
+        "image": "assets/images/fashion1.png",
         "category": "FASHION",
         "subCategory": "FOOD",
         "title": "What makes Fila unique is its attitude and...",
         "description":
-        "The singer-songwriter has been spotted in the hybrid garment...",
+            "The singer-songwriter has been spotted in the hybrid garment...",
         "tag": "#fashion",
-        "time": "1 min"
+        "time": "1 min",
       },
       {
-        "image":
-        "assets/images/fashion2.png",
+        "image": "assets/images/fashion2.png",
         "category": "SHAILESH",
         "subCategory": "FASHION",
-        "title":
-        "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions",
+        "title": "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions",
         "description":
-        "The Gucci loafer has been a signature style for 70 years.",
+            "The Gucci loafer has been a signature style for 70 years.",
         "tag": "#fashion",
-        "time": "1 min"
+        "time": "1 min",
       },
       {
-        "image":
-        "assets/images/fashion3.png",
+        "image": "assets/images/fashion3.png",
         "category": "LIFESTYLE",
         "subCategory": "FASHION",
-        "title":
-        "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions",
+        "title": "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions",
         "description":
-        "BTS attended the 2022 Grammy Awards in complimentary ...",
+            "BTS attended the 2022 Grammy Awards in complimentary ...",
         "tag": "#fashion",
-        "time": "1 min"
+        "time": "1 min",
       },
     ];
     final List<Map<String, dynamic>> researchList = [
@@ -398,28 +417,26 @@ class _NewsHomePageState extends State<NewsHomePage> {
     ];
 
     final List<Map<String, dynamic>> newsList = [
-
       {
         "image": "assets/images/news1.png",
         "title": "Wow! Momo Foods enters Bhopal",
         "category": "SELECT CITYWALK",
-        "tags": "# Beverage  #reel stories podcast"
+        "tags": "# Beverage  #reel stories podcast",
       },
 
       {
         "image": "assets/images/news2.png",
         "title": "KFC opens another outlet in Punjab",
         "category": "FOOD & BEVERAGE",
-        "tags": "# Beverage  #reel stories podcast"
+        "tags": "# Beverage  #reel stories podcast",
       },
 
       {
         "image": "assets/images/news1.png",
         "title": "FNP appoints Ashish Goel",
         "category": "SELECT CITYWALK",
-        "tags": "# Citywalk  #reel stories podcast"
+        "tags": "# Citywalk  #reel stories podcast",
       },
-
     ];
     final List<String> chips = const [
       "Rahul Gandhi In Manipur",
@@ -427,11 +444,11 @@ class _NewsHomePageState extends State<NewsHomePage> {
       "E-Commerce",
       "Fashion",
     ];
-// Replace your existing webSpecialsBullets with this
+    // Replace your existing webSpecialsBullets with this
     final List<Map<String, dynamic>> webSpecials_Bullets = [
       {
         'title': 'Myntra records close to 100% growth in premium ethnicwear',
-        'isHero': true,   // ← first item is the hero
+        'isHero': true, // ← first item is the hero
         'image': 'assets/images/web_specials_hero.png',
       },
       {'title': 'Cinema industry welcomes lower GST rates'},
@@ -441,7 +458,7 @@ class _NewsHomePageState extends State<NewsHomePage> {
       {'title': 'Joom Marketplace offers a global window for sellers'},
     ];
 
-// Keep this as List<String> — simpler
+    // Keep this as List<String> — simpler
     final List<String> webSpecialsBullets = [
       "Cinema industry welcomes lower GST rates",
       "Patanjali Ayurved to sell 7% stake in Patanjali",
@@ -467,22 +484,24 @@ class _NewsHomePageState extends State<NewsHomePage> {
         "image": "assets/images/latestnews1.png",
         "category": "dy.Buzz•",
         "title": "Croma opens 58 outlets in 6, Croma retails more than 16,000",
-        "desc": "These companies created a lot of hype when they listed on the...",
+        "desc":
+            "These companies created a lot of hype when they listed on the...",
       },
       {
         "image": "assets/images/latestnews1.png",
         "category": "dy.Buzz•",
         "title": "Select Citywalk opens 4 new stores in June",
-        "desc": "These companies created a lot of hype when they listed on the...",
+        "desc":
+            "These companies created a lot of hype when they listed on the...",
       },
-
     ];
 
     final List<Map<String, dynamic>> prPrimeList = [
       {
         "image": "assets/images/prime1.png",
         "label": "Top 3 brands of the Day",
-        "title": "3 retail companies headed by women. These brands are not just famous...",
+        "title":
+            "3 retail companies headed by women. These brands are not just famous...",
       },
       {
         "image": "assets/images/prime2.png",
@@ -495,8 +514,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
         "title": "FreshToHome fixing a broken meat market retailing Ki...",
       },
     ];
-
-
 
     final List<Map<String, dynamic>> webSpecialsCards = [
       {
@@ -526,7 +543,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
       },
     ];
 
-
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -540,23 +556,20 @@ class _NewsHomePageState extends State<NewsHomePage> {
           child: Image.asset(
             'assets/images/menu.png',
             scale: 3,
-          //  fit: BoxFit.contain,
+            //  fit: BoxFit.contain,
           ),
         ),
 
         centerTitle: true,
 
-        title: Image.asset(
-          'assets/images/appbar_name.png',
-          height: 40.h,
-        ),
+        title: Image.asset('assets/images/appbar_name.png', height: 40.h),
 
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: Image.asset(
               'assets/images/search.png',
-             scale: 4,                  // ✅ FIX 2: increased from 13.h to 22.h
+              scale: 4, // ✅ FIX 2: increased from 13.h to 22.h
               fit: BoxFit.contain,
             ),
           ),
@@ -570,13 +583,11 @@ class _NewsHomePageState extends State<NewsHomePage> {
             children: [
               const SizedBox(height: 10),
 
-
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
 
                 child: Row(
                   children: [
-
                     Text(
                       'Fashion & Lifestyle',
                       style: Theme.of(context).textTheme.labelSmall,
@@ -586,27 +597,21 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
                     const Text(
                       '•',
-                      style: TextStyle(
-                        color: Colors.red,
-                        fontSize: 8,
-                      ),
+                      style: TextStyle(color: Colors.red, fontSize: 8),
                     ),
 
                     const SizedBox(width: 8),
 
                     Text(
                       'Beauty & Wellness',
-                        style: Theme.of(context).textTheme.labelSmall,
+                      style: Theme.of(context).textTheme.labelSmall,
                     ),
 
                     const SizedBox(width: 8),
 
                     const Text(
                       '•',
-                      style: TextStyle(
-                        color: Colors.red,
-                        fontSize: 8,
-                      ),
+                      style: TextStyle(color: Colors.red, fontSize: 8),
                     ),
 
                     const SizedBox(width: 8),
@@ -620,10 +625,7 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
                     const Text(
                       '•',
-                      style: TextStyle(
-                        color: Colors.red,
-                        fontSize: 8,
-                      ),
+                      style: TextStyle(color: Colors.red, fontSize: 8),
                     ),
 
                     const SizedBox(width: 8),
@@ -638,15 +640,24 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
               const SizedBox(height: 12),
 
-              Image.asset(
-                'assets/images/banner_image.png',
-                width: double.infinity,
-                fit: BoxFit.cover,
+              InkWell(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ArticleDetailPage(),
+                    ),
+                  );
+                },
+
+                child: Image.asset(
+                  'assets/images/banner_image.png',
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
               ),
 
               const SizedBox(height: 18),
-
-
 
               ClipRRect(
                 borderRadius: BorderRadius.circular(12.r),
@@ -659,24 +670,20 @@ class _NewsHomePageState extends State<NewsHomePage> {
               ),
               const SizedBox(height: 20),
 
-
               ListView.separated(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: newsList.length,
                 separatorBuilder: (context, index) =>
-                const SizedBox(height: 14),
+                    const SizedBox(height: 14),
 
                 itemBuilder: (context, index) {
-
                   final news = newsList[index];
 
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
 
                     children: [
-
-
                       ClipRRect(
                         borderRadius: BorderRadius.circular(10),
 
@@ -692,14 +699,11 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
                       const SizedBox(width: 12),
 
-
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
 
                           children: [
-
-
                             Text(
                               news['category'],
 
@@ -712,7 +716,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
                             ),
 
                             const SizedBox(height: 6),
-
 
                             Text(
                               news['title'],
@@ -729,7 +732,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
                             const SizedBox(height: 8),
 
-
                             Text(
                               news['tags'],
 
@@ -744,7 +746,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
                       ),
                     ],
                   );
-
                 },
               ),
 
@@ -752,29 +753,22 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
               const SizedBox(height: 24),
 
-
               _SectionHeader(title: 'Latest News', onSeeMore: () {}),
               const SizedBox(height: 12),
-
 
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-
                   Expanded(
                     flex: 2,
-                    child: _LatestNewsImageCard(
-                      item: latestNewsList[0],
-                    ),
+                    child: _LatestNewsImageCard(item: latestNewsList[0]),
                   ),
 
                   const SizedBox(width: 10),
 
                   Expanded(
                     flex: 1,
-                    child: _LatestNewsImageCard(
-                      item: latestNewsList[1],
-                    ),
+                    child: _LatestNewsImageCard(item: latestNewsList[1]),
                   ),
                 ],
               ),
@@ -795,7 +789,7 @@ class _NewsHomePageState extends State<NewsHomePage> {
               const SizedBox(height: 20),
 
               Image.asset(
-             "assets/images/banner.png",
+                "assets/images/banner.png",
 
                 width: double.infinity,
                 height: 95.h,
@@ -803,9 +797,7 @@ class _NewsHomePageState extends State<NewsHomePage> {
                 fit: BoxFit.cover,
               ),
 
-
               const SizedBox(height: 20),
-
 
               _PRPrimeSection(items: prPrimeList),
 
@@ -815,9 +807,9 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
               const SizedBox(height: 12),
               Image.asset(
-               "assets/images/headlines2.png",
+                "assets/images/headlines2.png",
                 height: 182.h,
-                  width: double.infinity,
+                width: double.infinity,
                 fit: BoxFit.cover,
               ),
 
@@ -877,7 +869,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
                           const SizedBox(height: 6),
 
                           // Text
-
                         ],
                       ),
                     ),
@@ -904,31 +895,18 @@ class _NewsHomePageState extends State<NewsHomePage> {
                           ),
 
                           const SizedBox(height: 6),
-
-
                         ],
                       ),
                     ),
                   ],
                 ),
               ),
+
               // Bottom image grid
-
-
-
               _SectionHeader(title: 'Trending', onSeeMore: () {}),
               const SizedBox(height: 12),
 
-
-
-
-          
-
-              Container(
-                height: 3,
-                width: 24,
-                color: Colors.red,
-              ),
+              Container(height: 3, width: 24, color: Colors.red),
 
               const SizedBox(height: 16),
 
@@ -947,9 +925,7 @@ class _NewsHomePageState extends State<NewsHomePage> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                          color: Colors.grey.shade300,
-                        ),
+                        border: Border.all(color: Colors.grey.shade300),
                       ),
                       child: Text(
                         chips[index],
@@ -966,63 +942,50 @@ class _NewsHomePageState extends State<NewsHomePage> {
               const SizedBox(height: 28),
 
               // ================= LEADERS INK =================
-
               _SectionHeader(title: 'Leaders Ink', onSeeMore: () {}),
 
               const SizedBox(height: 6),
 
-              Container(
-                height: 3,
-                width: 24,
-                color: Colors.red,
-              ),
+              Container(height: 3, width: 24, color: Colors.red),
 
               const SizedBox(height: 18),
 
               // ================= CARDS =================
-
               SizedBox(
-                height: 350.h,
+                height: MediaQuery.of(context).size.height * 0.48,
+
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [
-
                     // FIRST CARD
-
                     newsCard(
-                      image:
-                      "assets/images/leaderslink1.png",
+                      image: "assets/images/leaderslink1.png",
                       title:
-                      "Top 5 iconic Apple stores across the world by design",
+                          "Top 5 iconic Apple stores across the world by design",
                       description:
-                      "From a total of around 522 Apple stores across the world..",
+                          "From a total of around 522 Apple stores across the world..",
                       author: "Arundhati Roy",
                       avatar:
-                      "https://randomuser.me/api/portraits/women/44.jpg",
+                          "https://randomuser.me/api/portraits/women/44.jpg",
                     ),
 
                     const SizedBox(width: 14),
 
                     // SECOND CARD
-
                     newsCard(
-                      image:
-                      "assets/images/leaderslink2.png",
+                      image: "assets/images/leaderslink2.png",
                       title:
-                      "Rollercoaster retail इंडस्ट्री updates and trends",
+                          "Rollercoaster retail इंडस्ट्री updates and trends",
                       description:
-                      "These companies are reshaping how they list products..",
+                          "These companies are reshaping how they list products..",
                       author: "Vikram Seth",
-                      avatar:
-                      "https://randomuser.me/api/portraits/men/32.jpg",
+                      avatar: "https://randomuser.me/api/portraits/men/32.jpg",
                     ),
                   ],
                 ),
               ),
 
               const SizedBox(height: 18),
-
-
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -1037,7 +1000,7 @@ class _NewsHomePageState extends State<NewsHomePage> {
               const SizedBox(height: 18),
               researchCard(
                 image:
-                "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
+                    "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
                 title: "Human touchpoint is extremely important for us.",
                 category: "Fashion",
               ),
@@ -1051,7 +1014,7 @@ class _NewsHomePageState extends State<NewsHomePage> {
               ),
 
               Image.asset(
-    "assets/images/guess.png",
+                "assets/images/guess.png",
                 height: 120,
                 width: 380,
                 fit: BoxFit.contain,
@@ -1062,22 +1025,15 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
               const SizedBox(height: 8),
 
-              Container(
-                height: 3,
-                width: 28,
-                color: Colors.red,
-              ),
+              Container(height: 3, width: 28, color: Colors.red),
 
               const SizedBox(height: 20),
-
-
 
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: fashionData.length,
                 itemBuilder: (context, index) {
-
                   final item = fashionData[index];
 
                   return fashionCard(item);
@@ -1087,24 +1043,22 @@ class _NewsHomePageState extends State<NewsHomePage> {
               const SizedBox(height: 20),
               _SectionHeader(title: 'Fashion & Lifestyle', onSeeMore: () {}),
               const SizedBox(height: 20),
+
               /// LIST VIEW USING JSON
               ListView.builder(
                 itemCount: beautyNewsList.length,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
-
                   final item = beautyNewsList[index];
 
                   return Container(
-
                     color: Color(0xffF3F4F6),
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 20),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           /// LEFT SIDE TEXT
                           Expanded(
                             child: Padding(
@@ -1112,7 +1066,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-
                                   Row(
                                     children: [
                                       Text(
@@ -1140,7 +1093,7 @@ class _NewsHomePageState extends State<NewsHomePage> {
 
                                   Text(
                                     item["title"],
-                                    style:GoogleFonts.inter(
+                                    style: GoogleFonts.inter(
                                       fontSize: 10,
                                       height: 1.4,
                                       color: Colors.black87,
@@ -1180,278 +1133,66 @@ class _NewsHomePageState extends State<NewsHomePage> {
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [
-
                     // FIRST CARD
-
                     newsCard(
-                      image:
-                      "assets/images/food1.png",
+                      image: "assets/images/food1.png",
                       title:
-                      "Wow! Momo Foods enters Bhopal with Wow! Momo, Wow China",
-                      description:
-                      "",
+                          "Wow! Momo Foods enters Bhopal with Wow! Momo, Wow China",
+                      description: "",
                       author: "",
-                      avatar:
-                      "",
+                      avatar: "",
                     ),
 
                     const SizedBox(width: 14),
 
                     // SECOND CARD
-
                     newsCard(
-                      image:
-                      "assets/images/food2.png",
+                      image: "assets/images/food2.png",
                       title:
-                      "Barista Coffee Company opens its first café in Ahmedabad",
-                      description:
-                      "",
+                          "Barista Coffee Company opens its first café in Ahmedabad",
+                      description: "",
                       author: "",
-                      avatar:
-                      "",
+                      avatar: "",
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 20),
 
-              // Container(
-              //   height: 3,
-              //   color: Colors.blue,
-              // ),
-              //
-              // const SizedBox(height: 18),
-              //
-              // /// TAB BAR
-              // Row(
-              //   children: List.generate(
-              //     tabs.length,
-              //         (index) {
-              //
-              //       final isSelected = selectedIndex == index;
-              //
-              //       return Padding(
-              //         padding: const EdgeInsets.only(right: 18),
-              //         child: Column(
-              //           children: [
-              //
-              //             GestureDetector(
-              //               onTap: () {
-              //                 setState(() {
-              //                   selectedIndex = index;
-              //                 });
-              //               },
-              //               child: Text(
-              //                 tabs[index],
-              //                 style: GoogleFonts.poppins(
-              //                   fontSize: 13,
-              //                   fontWeight: FontWeight.w600,
-              //                   color: isSelected
-              //                       ? Colors.red
-              //                       : Colors.grey,
-              //                 ),
-              //               ),
-              //             ),
-              //
-              //             const SizedBox(height: 4),
-              //
-              //             if (isSelected)
-              //               Container(
-              //                 width: 28,
-              //                 height: 2,
-              //                 color: Colors.red,
-              //               ),
-              //           ],
-              //         ),
-              //       );
-              //     },
-              //   ),
-              // ),
-              //
-              // const SizedBox(height: 20),
-
-              // /// NEWS LIST
-              // Expanded(
-              //   child: ListView.builder(
-              //     itemCount: ecommerceList.length,
-              //     itemBuilder: (context, index) {
-              //
-              //       final item = ecommerceList[index];
-              //
-              //       return Padding(
-              //         padding: const EdgeInsets.only(bottom: 18),
-              //         child: Row(
-              //           crossAxisAlignment: CrossAxisAlignment.start,
-              //           children: [
-              //
-              //             /// IMAGE SECTION
-              //             Stack(
-              //               children: [
-              //
-              //                 ClipRRect(
-              //                   borderRadius: BorderRadius.circular(14),
-              //                   child: Image.network(
-              //                     item["image"],
-              //                     width: 115,
-              //                     height: 115,
-              //                     fit: BoxFit.cover,
-              //                   ),
-              //                 ),
-              //
-              //                 Positioned(
-              //                   bottom: 8,
-              //                   left: 8,
-              //                   child: Row(
-              //                     children: [
-              //
-              //                       const Icon(
-              //                         Icons.volume_up,
-              //                         size: 14,
-              //                         color: Colors.white,
-              //                       ),
-              //
-              //                       const SizedBox(width: 4),
-              //
-              //                       Text(
-              //                         item["time"],
-              //                         style: GoogleFonts.poppins(
-              //                           color: Colors.white,
-              //                           fontSize: 10,
-              //                         ),
-              //                       ),
-              //                     ],
-              //                   ),
-              //                 ),
-              //               ],
-              //             ),
-              //
-              //             const SizedBox(width: 14),
-              //
-              //             /// TEXT SECTION
-              //             Expanded(
-              //               child: Column(
-              //                 crossAxisAlignment:
-              //                 CrossAxisAlignment.start,
-              //                 children: [
-              //
-              //                   /// CATEGORY
-              //                   Row(
-              //                     children: [
-              //                       Text(
-              //                         item["category"],
-              //                         style: GoogleFonts.poppins(
-              //                           color: Colors.red,
-              //                           fontSize: 11,
-              //                           fontWeight: FontWeight.w600,
-              //                         ),
-              //                       ),
-              //
-              //                       const SizedBox(width: 5),
-              //
-              //                       Text(
-              //                         "| ${item["type"]}",
-              //                         style: GoogleFonts.poppins(
-              //                           color: Colors.grey,
-              //                           fontSize: 10,
-              //                         ),
-              //                       ),
-              //                     ],
-              //                   ),
-              //
-              //                   const SizedBox(height: 6),
-              //
-              //                   /// TITLE
-              //                   Text(
-              //                     item["title"],
-              //                     maxLines: 3,
-              //                     overflow: TextOverflow.ellipsis,
-              //                     style: GoogleFonts.poppins(
-              //                       fontSize: 19,
-              //                       fontWeight: FontWeight.w500,
-              //                       color: Colors.black87,
-              //                       height: 1.3,
-              //                     ),
-              //                   ),
-              //
-              //                   const SizedBox(height: 6),
-              //
-              //                   /// SUBTITLE
-              //                   Text(
-              //                     item["subtitle"],
-              //                     maxLines: 2,
-              //                     overflow: TextOverflow.ellipsis,
-              //                     style: GoogleFonts.poppins(
-              //                       fontSize: 12,
-              //                       color: Colors.grey.shade700,
-              //                       height: 1.5,
-              //                     ),
-              //                   ),
-              //
-              //                   const SizedBox(height: 6),
-              //
-              //                   /// TAG
-              //                   Text(
-              //                     item["tag"],
-              //                     style: GoogleFonts.poppins(
-              //                       fontSize: 11,
-              //                       color: Colors.black87,
-              //                     ),
-              //                   ),
-              //                 ],
-              //               ),
-              //             ),
-              //           ],
-              //         ),
-              //       );
-              //     },
-              //   ),
-              // ),
-
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
-                  children: List.generate(
-                    tabs.length,
-                        (index) {
+                  children: List.generate(tabs.length, (index) {
+                    final isSelected = selectedIndex == index;
 
-                      final isSelected = selectedIndex == index;
-
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 18),
-                        child: Column(
-                          children: [
-
-                            GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  selectedIndex = index;
-                                });
-                              },
-                              child: Text(
-                                tabs[index],
-                                style: GoogleFonts.poppins(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w500,
-                                  color: isSelected
-                                      ? Colors.red
-                                      : Colors.grey,
-                                ),
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 18),
+                      child: Column(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                selectedIndex = index;
+                              });
+                            },
+                            child: Text(
+                              tabs[index],
+                              style: GoogleFonts.poppins(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w500,
+                                color: isSelected ? Colors.red : Colors.grey,
                               ),
                             ),
+                          ),
 
-                            const SizedBox(height: 4),
+                          const SizedBox(height: 4),
 
-                            if (isSelected)
-                              Container(
-                                width: 28,
-                                height: 2,
-                                color: Colors.red,
-                              ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
+                          if (isSelected)
+                            Container(width: 28, height: 2, color: Colors.red),
+                        ],
+                      ),
+                    );
+                  }),
                 ),
               ),
 
@@ -1463,7 +1204,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: ecommerceList.length,
                 itemBuilder: (context, index) {
-
                   final item = ecommerceList[index];
 
                   return Padding(
@@ -1471,11 +1211,9 @@ class _NewsHomePageState extends State<NewsHomePage> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-
                         /// IMAGE SECTION
                         Stack(
                           children: [
-
                             ClipRRect(
                               borderRadius: BorderRadius.circular(18),
                               child: Image.asset(
@@ -1485,8 +1223,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
                                 fit: BoxFit.cover,
                               ),
                             ),
-
-
                           ],
                         ),
 
@@ -1495,10 +1231,8 @@ class _NewsHomePageState extends State<NewsHomePage> {
                         /// TEXT SECTION
                         Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-
                               /// CATEGORY
                               Row(
                                 children: [
@@ -1575,7 +1309,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: shoppingcentres.length,
                 itemBuilder: (context, index) {
-
                   final item = shoppingcentres[index];
 
                   return Padding(
@@ -1583,11 +1316,9 @@ class _NewsHomePageState extends State<NewsHomePage> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-
                         /// IMAGE SECTION
                         Stack(
                           children: [
-
                             ClipRRect(
                               borderRadius: BorderRadius.circular(18),
                               child: Image.asset(
@@ -1597,8 +1328,6 @@ class _NewsHomePageState extends State<NewsHomePage> {
                                 fit: BoxFit.cover,
                               ),
                             ),
-
-
                           ],
                         ),
 
@@ -1607,10 +1336,8 @@ class _NewsHomePageState extends State<NewsHomePage> {
                         /// TEXT SECTION
                         Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-
                               /// CATEGORY
                               Row(
                                 children: [
@@ -1683,20 +1410,276 @@ class _NewsHomePageState extends State<NewsHomePage> {
                 },
               ),
               const SizedBox(width: 14),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Image.asset(
+                  "assets/images/group.png",
 
-             
+                  height: 350.h,
+                  width: 360.w,
+                  fit: BoxFit.contain,
+                ),
+              ),
+              const SizedBox(width: 14),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Image.asset(
+                  "assets/images/carimages.png",
+
+                  height: 150.h,
+                  width: 360.w,
+                  fit: BoxFit.contain,
+                ),
+              ),
+
+              const SizedBox(height: 20),
+              // PODCAST TITLE
+              Text(
+                "Podcast",
+                style: GoogleFonts.inter(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 12),
+              ListView.builder(
+                itemCount: podcasts.length,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+
+                itemBuilder: (context, index) {
+                  final item = podcasts[index];
+
+                  return Column(
+                    children: [
+                      Row(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+
+                            child: Image.asset(
+                              item['images'],
+                              width: 90,
+                              height: 70,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+
+                          const SizedBox(width: 16),
+
+                          Expanded(
+                            child: Text(
+                              item['title'],
+                              style: GoogleFonts.inter(
+                                color: Colors.black,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const Divider(height: 30),
+                    ],
+                  );
+                },
+              ),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Text(
+                      "Supply Chain",
+                      style: GoogleFonts.inter(
+                        color: Colors.red,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+
+                    const SizedBox(width: 16),
+
+                    Text(
+                      "Marketing",
+                      style: GoogleFonts.inter(
+                        color: Colors.grey,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+
+                    const SizedBox(width: 16),
+
+                    Text(
+                      "Technology",
+                      style: GoogleFonts.inter(
+                        color: Colors.grey,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+              ListView.builder(
+                itemCount: articles.length,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+
+                itemBuilder: (context, index) {
+                  final item = articles[index];
+
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+
+                          child: Image.asset(
+                            item['images'],
+                            width: 90,
+                            height: 70,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+
+                        const SizedBox(width: 16),
+
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+
+                            children: [
+                              /// CATEGORY
+                              Row(
+                                children: [
+                                  Text(
+                                    item["category"],
+                                    style: GoogleFonts.inter(
+                                      color: Colors.red,
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 10,
+                                    ),
+                                  ),
+
+                                  const SizedBox(width: 5),
+
+                                  Text(
+                                    "| ${item["subCategory"]}",
+                                    style: GoogleFonts.poppins(
+                                      color: Colors.grey,
+                                      fontSize: 10,
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              const SizedBox(height: 6),
+
+                              /// TITLE
+                              Text(
+                                item["title"],
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.inter(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black87,
+                                  height: 1.3,
+                                ),
+                              ),
+
+                              const SizedBox(height: 6),
+
+                              /// DESCRIPTION
+                              Text(
+                                item["description"],
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.inter(
+                                  fontSize: 10,
+                                  color: Colors.grey,
+                                  height: 1.5,
+                                ),
+                              ),
+
+                              const SizedBox(height: 6),
+
+                              /// TAG
+                              Text(
+                                item["tag"],
+                                style: GoogleFonts.poppins(
+                                  fontSize: 8,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 12),
+
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+
+                child: Image.asset(
+                  "assets/images/casestudies1.png",
+                  width: 400.w,
+                  //   height: 400.h,
+                  fit: BoxFit.contain,
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+
+                child: Image.asset(
+                  "assets/images/advertisement.png",
+                  width: 400.w,
+                  // height: 400.h,
+                  fit: BoxFit.contain,
+                ),
+              ),
+              const SizedBox(height: 12),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+
+                child: Image.asset(
+                  "assets/images/dress.png",
+                  width: 400.w,
+                  //   height: 400.h,
+                  fit: BoxFit.contain,
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+
+                child: Image.asset(
+                  "assets/images/reconnect.png",
+                  width: 400.w,
+                  // height: 360.h,
+                  fit: BoxFit.contain,
+                ),
+              ),
             ],
           ),
         ),
-      )
-        );
-
-
-
-
-
-
+      ),
+    );
   }
+
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
       backgroundColor: Colors.white,
@@ -1732,13 +1715,17 @@ class _NewsHomePageState extends State<NewsHomePage> {
         ],
       ),
       actions: [
-        IconButton(icon: const Icon(Icons.search, color: Colors.black54), onPressed: () {}),
-        IconButton(icon: const Icon(Icons.notifications_none, color: Colors.black54), onPressed: () {}),
+        IconButton(
+          icon: const Icon(Icons.search, color: Colors.black54),
+          onPressed: () {},
+        ),
+        IconButton(
+          icon: const Icon(Icons.notifications_none, color: Colors.black54),
+          onPressed: () {},
+        ),
       ],
     );
   }
-
-
 
   // ── Tab bar ─────────────────────────────────────────────────────────────────
   Widget _buildTabs() {
@@ -1833,11 +1820,15 @@ class _NewsHomePageState extends State<NewsHomePage> {
               return Column(
                 children: [
                   if (idx != 0)
-                    Divider(height: 1, color: Colors.grey.shade200, indent: 16, endIndent: 16),
+                    Divider(
+                      height: 1,
+                      color: Colors.grey.shade200,
+                      indent: 16,
+                      endIndent: 16,
+                    ),
                   _buildArticleRow(article, accentColor),
                 ],
               );
-
             }).toList(),
           ),
         ),
@@ -1864,7 +1855,10 @@ class _NewsHomePageState extends State<NewsHomePage> {
                     children: [
                       _buildTag(article['tag'] as String, accentColor),
                       const SizedBox(width: 6),
-                      _buildTag(article['type'] as String, Colors.grey.shade600),
+                      _buildTag(
+                        article['type'] as String,
+                        Colors.grey.shade600,
+                      ),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -1884,7 +1878,11 @@ class _NewsHomePageState extends State<NewsHomePage> {
                   // Time
                   Row(
                     children: [
-                      Icon(Icons.access_time, size: 11, color: Colors.grey.shade500),
+                      Icon(
+                        Icons.access_time,
+                        size: 11,
+                        color: Colors.grey.shade500,
+                      ),
                       const SizedBox(width: 3),
                       Text(
                         article['time'] as String,
@@ -1943,162 +1941,135 @@ class _NewsHomePageState extends State<NewsHomePage> {
 }
 
 Widget fashionCard(Map<String, dynamic> item) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 26),
+  return Container(
+    margin: const EdgeInsets.only(bottom: 26),
 
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // ================= IMAGE =================
+        Stack(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: Image.asset(
+                item["image"],
+                height: 110.h,
+                width: 145.w,
+                fit: BoxFit.cover,
+              ),
+            ),
 
-          // ================= IMAGE =================
+            Positioned(
+              left: 10,
+              bottom: 10,
+              child: Row(
+                children: [
+                  const Icon(Icons.menu_book, color: Colors.white, size: 18),
 
-          Stack(
+                  const SizedBox(width: 4),
+
+                  Text(
+                    item["time"],
+                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(width: 16),
+
+        // ================= TEXT SIDE =================
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // CATEGORY
+              Row(
+                children: [
+                  Text(
+                    item["category"],
+                    style: GoogleFonts.inter(
+                      color: Colors.red,
+                      fontWeight: FontWeight.w500,
+                      fontSize: 10,
+                    ),
+                  ),
 
-              ClipRRect(
-                borderRadius: BorderRadius.circular(18),
-                child: Image.asset(
-                  item["image"],
-                  height: 110.h,
-                  width: 145.w,
-                  fit: BoxFit.cover,
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 6),
+                    child: Text(
+                      "|",
+                      style: TextStyle(
+                        color: Colors.grey,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+
+                  Text(
+                    item["subCategory"],
+                    style: GoogleFonts.inter(
+                      color: Colors.grey,
+                      fontWeight: FontWeight.w500,
+                      fontSize: 10,
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 8),
+
+              // TITLE
+              Text(
+                item["title"],
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.inter(
+                  color: Color(0xff121212),
+                  fontWeight: FontWeight.w500,
+                  fontSize: 10,
                 ),
               ),
 
-              Positioned(
-                left: 10,
-                bottom: 10,
-                child: Row(
-                  children: [
+              const SizedBox(height: 10),
 
-                    const Icon(
-                      Icons.menu_book,
-                      color: Colors.white,
-                      size: 18,
-                    ),
+              // DESCRIPTION
+              Text(
+                item["description"],
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.inter(
+                  color: Color(0xff666666),
+                  fontWeight: FontWeight.w400,
+                  fontSize: 10,
+                ),
+              ),
 
-                    const SizedBox(width: 4),
+              const SizedBox(height: 12),
 
-                    Text(
-                      item["time"],
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
+              // TAG
+              Text(
+                item["tag"],
+                style: GoogleFonts.inter(
+                  fontWeight: FontWeight.w400,
+                  fontSize: 10,
                 ),
               ),
             ],
           ),
-
-          const SizedBox(width: 16),
-
-          // ================= TEXT SIDE =================
-
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-
-                // CATEGORY
-
-                Row(
-                  children: [
-
-                    Text(
-                      item["category"],
-                      style: GoogleFonts.inter(
-                        color: Colors.red,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 10,
-                      ),
-                    ),
-
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 6),
-                      child: Text(
-                        "|",
-                        style: TextStyle(
-                          color: Colors.grey,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-
-            Text(
-              item["subCategory"],
-              style: GoogleFonts.inter(
-                color: Colors.grey,
-                fontWeight: FontWeight.w500,
-                fontSize: 10,
-              ),
-            ),
-
-                  ],
-                ),
-
-                const SizedBox(height: 8),
-
-                // TITLE
-
-                Text(
-                  item["title"],
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(
-                    color: Color(0xff121212),
-                    fontWeight: FontWeight.w500,
-                    fontSize: 10,
-                  ),
-                ),
-
-                const SizedBox(height: 10),
-
-                // DESCRIPTION
-
-                Text(
-                  item["description"],
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(
-                    color: Color(0xff666666),
-                    fontWeight: FontWeight.w400,
-                    fontSize: 10,
-                  ),
-                ),
-
-                const SizedBox(height: 12),
-
-                // TAG
-
-                Text(
-                  item["tag"],
-                  style: GoogleFonts.inter(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 10,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-
-
-
-
-
-
-
-
-    );
-  }
-
+        ),
+      ],
+    ),
+  );
+}
 
 // ── RESEARCH CARD WIDGET ──────────────────────────────
 class _ResearchCard extends StatelessWidget {
   final Map<String, dynamic> item;
+
   const _ResearchCard({required this.item});
 
   @override
@@ -2106,21 +2077,18 @@ class _ResearchCard extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
 
     return Container(
-      width: screenWidth * 0.80,   // card takes 80% width — side card peeks
+      width: screenWidth * 0.80,
+      // card takes 80% width — side card peeks
       margin: EdgeInsets.only(right: 12.w),
       padding: EdgeInsets.all(10.r),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(
-          color: Colors.blue.shade300,
-          width: 1,
-        ),
+        border: Border.all(color: Colors.blue.shade300, width: 1),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-
           // ── Left Image ──────────────────────────────
           ClipRRect(
             borderRadius: BorderRadius.circular(6.r),
@@ -2133,8 +2101,7 @@ class _ResearchCard extends StatelessWidget {
                 width: 80.w,
                 height: 80.h,
                 color: Colors.grey.shade200,
-                child: Icon(Icons.image,
-                    color: Colors.grey, size: 24.r),
+                child: Icon(Icons.image, color: Colors.grey, size: 24.r),
               ),
             ),
           ),
@@ -2175,33 +2142,28 @@ class _ResearchCard extends StatelessWidget {
     );
   }
 }
+
 Widget newsCard({
   required String image,
   required String title,
   required String description,
   required String author,
-  required String avatar,
+  String? avatar,
 }) {
   return Container(
     width: 210.h,
     decoration: BoxDecoration(
       color: Colors.white,
       borderRadius: BorderRadius.circular(14),
-      border: Border.all(
-        color: Colors.grey.shade300,
-      ),
+      border: Border.all(color: Colors.grey.shade300),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
         // IMAGE
-
         ClipRRect(
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(14),
-          ),
-          child:Image.asset(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+          child: Image.asset(
             image,
             height: 170.h,
             width: double.infinity,
@@ -2212,19 +2174,18 @@ Widget newsCard({
         const SizedBox(height: 14),
 
         // PROFILE + TITLE
-
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
+
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
+
             children: [
+              if (avatar != null && avatar.isNotEmpty)
+                CircleAvatar(radius: 18, backgroundImage: AssetImage(avatar)),
 
-              CircleAvatar(
-                radius: 18,
-                backgroundImage: NetworkImage(avatar),
-              ),
-
-              const SizedBox(width: 10),
+              if (avatar != null && avatar.isNotEmpty)
+                const SizedBox(width: 10),
 
               Expanded(
                 child: Text(
@@ -2244,7 +2205,6 @@ Widget newsCard({
         const SizedBox(height: 14),
 
         // DESCRIPTION
-
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
@@ -2260,30 +2220,29 @@ Widget newsCard({
           ),
         ),
 
-       // const Spacer(),
+        // const Spacer(),
 
         // AUTHOR
-
         Padding(
           padding: const EdgeInsets.all(12),
           child: Text(
             author,
 
-          maxLines: 3,
-  overflow: TextOverflow.ellipsis,
-  style: TextStyle(
-  color: Color(0xfff666666),
-  fontWeight: FontWeight.w400,
-  height: 1.4,
-  fontSize: 7,
-  ),
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: Color(0xfff666666),
+              fontWeight: FontWeight.w400,
+              height: 1.4,
+              fontSize: 7,
+            ),
+          ),
         ),
-
+      ],
     ),
-  ]
-  )
   );
 }
+
 Widget researchCard({
   required String image,
   required String title,
@@ -2295,21 +2254,16 @@ Widget researchCard({
     decoration: BoxDecoration(
       color: Colors.white,
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(
-        color: Colors.grey.shade300,
-      ),
+      border: Border.all(color: Colors.grey.shade300),
     ),
 
     // 👇 ONLY ONE CHILD
     child: Column(
       children: [
-
         // ================= ROW =================
-
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: Image.network(
@@ -2326,7 +2280,6 @@ Widget researchCard({
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-
                   const SizedBox(height: 30),
 
                   Text(
@@ -2355,8 +2308,6 @@ Widget researchCard({
             ),
           ],
         ),
-
-
       ],
     ),
   );
@@ -2374,7 +2325,6 @@ Widget dot({required bool isActive}) {
   );
 }
 
-
 class _SectionHeader extends StatelessWidget {
   final String title;
   final VoidCallback onSeeMore;
@@ -2386,55 +2336,51 @@ class _SectionHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title,
-            style: GoogleFonts.roboto(fontWeight: FontWeight.w500,fontSize: 12,)),
+        Text(
+          title,
+          style: GoogleFonts.roboto(fontWeight: FontWeight.w500, fontSize: 12),
+        ),
         GestureDetector(
           onTap: onSeeMore,
 
-
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: const [
-                Text(
-                  'See more',
-                  style: TextStyle(
-                    fontSize: 7,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black87,
-                  ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: const [
+              Text(
+                'See more',
+                style: TextStyle(
+                  fontSize: 7,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.black87,
                 ),
-                SizedBox(width: 2),
-                Icon(Icons.chevron_right, size: 8, color: Colors.black87),
-              ],
-            ),
+              ),
+              SizedBox(width: 2),
+              Icon(Icons.chevron_right, size: 8, color: Colors.black87),
+            ],
           ),
-
+        ),
       ],
     );
   }
 }
 
-
 class _LatestNewsImageCard extends StatelessWidget {
   final Map<String, dynamic> item;
 
-  const _LatestNewsImageCard({
-    required this.item,
-  });
+  const _LatestNewsImageCard({required this.item});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
         /// IMAGE
         ClipRRect(
           borderRadius: BorderRadius.circular(8.r),
           child: Image.asset(
             item['image'],
             height: 172.h,
-         //   width: 320.w,
+            //   width: 320.w,
             fit: BoxFit.cover,
           ),
         ),
@@ -2485,9 +2431,9 @@ class _LatestNewsImageCard extends StatelessWidget {
   }
 }
 
-
 class _LatestNewsTextRow extends StatelessWidget {
   final Map<String, dynamic> item;
+
   const _LatestNewsTextRow({required this.item});
 
   @override
@@ -2495,9 +2441,14 @@ class _LatestNewsTextRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(item['category'] ?? '',
-            style: const TextStyle(
-                color: Colors.red, fontSize: 8, fontWeight: FontWeight.w500)),
+        Text(
+          item['category'] ?? '',
+          style: const TextStyle(
+            color: Colors.red,
+            fontSize: 8,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
         const SizedBox(height: 4),
         Text(
           item['title'] ?? '',
@@ -2528,7 +2479,6 @@ class _LatestNewsTextRow extends StatelessWidget {
   }
 }
 
-
 class _AdBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -2548,18 +2498,20 @@ class _AdBanner extends StatelessWidget {
           const SizedBox(width: 16),
 
           Container(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
               color: Colors.red,
               borderRadius: BorderRadius.circular(4.r),
             ),
-            child: const Text('ADVERTISEMENT',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 7,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5)),
+            child: const Text(
+              'ADVERTISEMENT',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 7,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 0.5,
+              ),
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -2567,27 +2519,39 @@ class _AdBanner extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('GIRF',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 22.sp,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 2)),
-                Text('BIGGEST',
-                    style: TextStyle(
-                        color: const Color(0xFFFFD700),
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.bold)),
-                Text('RESTAURANT FESTIVAL',
-                    style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 8.sp,
-                        letterSpacing: 0.5)),
-                Text('21 JAN - 1 MAR',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 7.sp,
-                        fontWeight: FontWeight.w600)),
+                Text(
+                  'GIRF',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22.sp,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 2,
+                  ),
+                ),
+                Text(
+                  'BIGGEST',
+                  style: TextStyle(
+                    color: const Color(0xFFFFD700),
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  'RESTAURANT FESTIVAL',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 8.sp,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                Text(
+                  '21 JAN - 1 MAR',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 7.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ],
             ),
           ),
@@ -2597,9 +2561,9 @@ class _AdBanner extends StatelessWidget {
   }
 }
 
-
 class _PRPrimeSection extends StatelessWidget {
   final List<Map<String, dynamic>> items;
+
   const _PRPrimeSection({required this.items});
 
   Widget _storyItem(Map<String, dynamic> item, BuildContext context) {
@@ -2608,7 +2572,7 @@ class _PRPrimeSection extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(6.r),
-          child: Image.network(
+          child: Image.asset(
             item['image'],
             width: 60.w,
             height: 50.h,
@@ -2644,12 +2608,10 @@ class _PRPrimeSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFF6EAEA),
         borderRadius: BorderRadius.circular(12.r),
-
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -2688,10 +2650,7 @@ class _PRPrimeSection extends StatelessWidget {
                     SizedBox(height: 2),
                     Text(
                       'Top 3 stories of the day',
-                      style: TextStyle(
-                        color: Colors.black54,
-                        fontSize: 7,
-                      ),
+                      style: TextStyle(color: Colors.black54, fontSize: 7),
                     ),
                   ],
                 ),
@@ -2723,7 +2682,6 @@ class _PRPrimeSection extends StatelessWidget {
           const Divider(height: 1, thickness: 0.5, color: Color(0x1A000000)),
           const SizedBox(height: 12),
 
-
           ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -2736,28 +2694,12 @@ class _PRPrimeSection extends StatelessWidget {
             itemBuilder: (context, index) => _storyItem(items[index], context),
           ),
 
-
-
-
-
-
-
           // ── Article list ─────────────────────────────────────
-
         ],
       ),
     );
   }
-
-
-
-
-
-
 }
-
-
-
 
 class _WebSpecialsSection extends StatelessWidget {
   final String heroImage;
@@ -2897,6 +2839,7 @@ class _WebSpecialsSection extends StatelessWidget {
 
 class _BulletRow extends StatelessWidget {
   final String text;
+
   const _BulletRow({required this.text});
 
   @override
@@ -2911,10 +2854,7 @@ class _BulletRow extends StatelessWidget {
             height: 7,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(
-                color: Colors.red,
-                width: 1.5,
-              ),
+              border: Border.all(color: Colors.red, width: 1.5),
             ),
           ),
           const SizedBox(width: 10),
@@ -2935,11 +2875,12 @@ class _BulletRow extends StatelessWidget {
     );
   }
 }
+
 // ─── Trending Card ────────────────────────────────────────────────────────────
 class _TrendingCard extends StatelessWidget {
   final Map<String, dynamic> item;
-  const _TrendingCard({required this.item});
 
+  const _TrendingCard({required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -2954,10 +2895,11 @@ class _TrendingCard extends StatelessWidget {
             height: 75.h,
             fit: BoxFit.cover,
             errorBuilder: (_, __, ___) => Container(
-                width: 100.w,
-                height: 75.h,
-                color: Colors.grey.shade200,
-                child: const Icon(Icons.image, color: Colors.grey)),
+              width: 100.w,
+              height: 75.h,
+              color: Colors.grey.shade200,
+              child: const Icon(Icons.image, color: Colors.grey),
+            ),
           ),
         ),
         const SizedBox(width: 12),
@@ -2965,11 +2907,14 @@ class _TrendingCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(item['category'] ?? '',
-                  style: const TextStyle(
-                      color: Colors.red,
-                      fontSize: 8,
-                      fontWeight: FontWeight.w500)),
+              Text(
+                item['category'] ?? '',
+                style: const TextStyle(
+                  color: Colors.red,
+                  fontSize: 8,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
               const SizedBox(height: 4),
               Text(
                 item['title'],
@@ -2986,10 +2931,10 @@ class _TrendingCard extends StatelessWidget {
                 item['desc'] ?? '',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(color: Colors.grey.shade600, height: 1.3),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Colors.grey.shade600,
+                  height: 1.3,
+                ),
               ),
             ],
           ),
@@ -2997,41 +2942,29 @@ class _TrendingCard extends StatelessWidget {
       ],
     );
   }
-
-
-
-
-
-
-
-
 }
+
 class _WebSection extends StatelessWidget {
   final List<Map<String, dynamic>> bulletItems;
 
-  const _WebSection({
-    required this.bulletItems,
-  });
+  const _WebSection({required this.bulletItems});
 
   @override
   Widget build(BuildContext context) {
     // Pull hero item from list
     final heroItem = bulletItems.firstWhere(
-          (e) => e['isHero'] == true,
+      (e) => e['isHero'] == true,
       orElse: () => {},
     );
     final heroTitle = heroItem['title'] ?? '';
     final heroImage = heroItem['image'] ?? '';
 
     // Remaining bullet items (non-hero)
-    final bullets = bulletItems
-        .where((e) => e['isHero'] != true)
-        .toList();
+    final bullets = bulletItems.where((e) => e['isHero'] != true).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
         // ── Header ────────────────────────────────────────
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

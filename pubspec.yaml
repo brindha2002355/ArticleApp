@@ -101,6 +101,35 @@ flutter:
      - assets/images/ecommerce3.png
      - assets/images/ecommerce2.png
      - assets/images/ecommerce1.png
+     - assets/images/shopping1.png
+     - assets/images/shopping3.png
+     - assets/images/shopping2.png
+     - assets/images/group.png
+     - assets/images/carimages.png
+     - assets/images/podcasts_image1.png
+     - assets/images/podcasts_image2.png
+     - assets/images/podcasts_image3.png
+     - assets/images/supplychain1.png
+     - assets/images/supplychain2.png
+     - assets/images/supplychain3.png
+     - assets/images/saree_banner.png
+     - assets/images/casestudies2.png
+     - assets/images/casestudies1.png
+     - assets/images/dress.png
+     - assets/images/advertisement.png
+     - assets/images/bookstore1.png
+     - assets/images/bookstore.png
+     - assets/images/reconnect.png
+     - assets/images/samanthaImage.png
+     - assets/images/samanthaImage.png
+     - assets/images/dhoni_image.png
+     - assets/images/indiaretailing.png
+     - assets/images/IR_image.png
+     - assets/images/prime1.png
+     - assets/images/prime2.png
+     - assets/images/prime3.png
+
+
 
 
   # An image asset can refer to one or more resolution-specific "variants", see
